@@ -38,3 +38,10 @@ Run `mise tasks ls --all` for the full list.
   LWJGL dependencies.
 - Every reader returns `null` rather than throwing when an OS API is unavailable
   or fails.
+
+## Documentation
+
+- `README.md` covers integration, the common path, and high-level platform
+  differences in plain prose.
+- KDoc carries the exact API contract: parameter meaning, lifecycle, platform
+  limits, and the underlying OS APIs each reader calls.
