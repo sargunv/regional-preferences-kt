@@ -1,7 +1,5 @@
 rootProject.name = "regional-preferences"
 
-enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
-
 pluginManagement {
   repositories {
     google {
@@ -30,5 +28,3 @@ dependencyResolutionManagement {
     mavenCentral()
   }
 }
-
-include(":core", ":compose")

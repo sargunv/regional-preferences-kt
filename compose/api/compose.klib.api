@@ -1,9 +1,0 @@
-// Klib ABI Dump
-// Targets: [iosArm64, iosSimulatorArm64, js, macosArm64, wasmJs]
-// Rendering settings:
-// - Signature version: 2
-// - Show manifest properties: true
-// - Show declarations: true
-
-// Library unique name: <dev.sargunv.regional-preferences:compose>
-final fun dev.sargunv.regionalpreferences.compose/rememberSystemRegionalPreferences(androidx.compose.runtime/Composer?, kotlin/Int): dev.sargunv.regionalpreferences/RegionalPreferences // dev.sargunv.regionalpreferences.compose/rememberSystemRegionalPreferences|rememberSystemRegionalPreferences(androidx.compose.runtime.Composer?;kotlin.Int){}[0]

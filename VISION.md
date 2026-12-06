@@ -28,10 +28,13 @@ tag rather than reading the OS user's own settings.
   `null` when the platform exposes no API for a given preference.
 - Small, zero-dependency region-code fallbacks (`RegionDefaults`) for callers
   that need a concrete value when the platform returns `null`.
-- An optional Compose Multiplatform module (`compose`) that observes platform
-  locale/configuration changes and keeps `core` free of Compose dependencies.
-- Broad KMP target coverage: Android, JVM (macOS, Linux, Windows via JDK 25+
-  FFM), Apple Native (`ios*`, `macos*`), Linux Native (`linuxX64`,
+- A lightweight, zero-dependency change notification hook
+  (`SystemRegionalPreferences.observe` and Android
+  `Context.observeRegionalPreferences`) so UI frameworks (including Compose) can
+  re-read on system changes without coupling this library to any UI framework.
+- Broad KMP target coverage in a single module
+  (`dev.sargunv:regional-preferences`): Android, JVM (macOS, Linux, Windows via
+  JDK 25+ FFM), Apple Native (`ios*`, `macos*`), Linux Native (`linuxX64`,
   `linuxArm64`), Windows Native (`mingwX64`), and Web (`js`, `wasmJs`).
 
 ### Non-goals
@@ -71,9 +74,11 @@ preference.**
 - `RegionalPreferences` snapshot + individual readers on
   `SystemRegionalPreferences`
 - `RegionDefaults` for pure region-code fallbacks
-- `compose` module: `rememberSystemRegionalPreferences()`
+- Change notification hook: `SystemRegionalPreferences.observe` (Apple
+  `NSCurrentLocaleDidChangeNotification`, browser `window` `languagechange`) and
+  Android `Context.observeRegionalPreferences` (`ACTION_LOCALE_CHANGED`)
 
-None of the v0.1 preferences require an Android `Context` in `core`.
+None of the v0.1 readers require an Android `Context`.
 
 ### Planned follow-ups
 

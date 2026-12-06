@@ -41,10 +41,7 @@ Every reader follows the same rule:
 kotlin {
   sourceSets {
     commonMain.dependencies {
-      implementation("dev.sargunv.regional-preferences:core:<version>")
-
-      // Optional: Compose Multiplatform helper that re-reads on system changes
-      implementation("dev.sargunv.regional-preferences:compose:<version>")
+      implementation("dev.sargunv:regional-preferences:<version>")
     }
   }
 }
@@ -78,6 +75,30 @@ val measurement: MeasurementSystem =
     ?: RegionDefaults.measurementSystem(regionCode = "US")
 ```
 
+### Observing changes
+
+Subscribe to platform locale/preference change notifications using
+`SystemRegionalPreferences.observe`:
+
+```kotlin
+val handle = SystemRegionalPreferences.observe { updated ->
+  // React to updated RegionalPreferences
+}
+// Later, when done:
+handle.close()
+```
+
+- **Apple (iOS and macOS Native):** observes
+  `NSCurrentLocaleDidChangeNotification`.
+- **Web (browser):** observes the `window` `languagechange` event.
+- **Android:** listening for `Intent.ACTION_LOCALE_CHANGED` requires a
+  `Context`, so use the Android extension
+  `context.observeRegionalPreferences { ... }` (or, in Compose, read
+  `LocalConfiguration.current.locales[0]` with
+  `SystemRegionalPreferences.read(locale)`).
+- **Desktop JVM, Linux Native, Windows Native, Node.js:** `observe` returns a
+  no-op handle.
+
 ### Types
 
 - `RegionalPreferences` — Immutable snapshot containing nullable fields:
@@ -97,95 +118,120 @@ val measurement: MeasurementSystem =
   - `RegionDefaults.firstDayOfWeek(regionCode)` (defaults to `Monday`)
   - `RegionDefaults.calendarType(regionCode)` (defaults to `Gregorian`)
 
-### Android explicit locale
+### Android helpers
 
-On Android, `SystemRegionalPreferences.read(locale: java.util.Locale)` reads
-preferences for a specific `Locale` (for example, `configuration.locales[0]`
-instead of `Locale.getDefault()`).
+- `SystemRegionalPreferences.read(locale: java.util.Locale)` — Reads preferences
+  for a specific `Locale` (for example `LocalConfiguration.current.locales[0]`
+  in Compose instead of `Locale.getDefault()`).
+- `Context.observeRegionalPreferences(onChange)` — Registers a
+  `BroadcastReceiver` for `Intent.ACTION_LOCALE_CHANGED` and returns an
+  `AutoCloseable` handle to unregister it.
 
-### Compose Multiplatform (`:compose`)
+## Platform Support & System APIs
 
-```kotlin
-import dev.sargunv.regionalpreferences.compose.rememberSystemRegionalPreferences
+| Platform               | Measurement | First day | Calendar | Separators |  Observe  |
+| ---------------------- | :---------: | :-------: | :------: | :--------: | :-------: |
+| Android                |   API 28+   |    Yes    |   Yes    |    Yes     | `Context` |
+| Apple (Native)         |     Yes     |    Yes    |   Yes    |    Yes     |    Yes    |
+| macOS (JVM)            |     Yes     |    Yes    |   Yes    |    Yes     |     —     |
+| Linux (JVM & Native)   | Metric / US |    Yes    |    —     |    Yes     |     —     |
+| Windows (JVM & Native) | Metric / US |    Yes    |   Yes    |    Yes     |     —     |
+| Web (`js` / `wasmJs`)  |      —      |  `Intl`   |  `Intl`  |   `Intl`   |  Browser  |
 
-@Composable
-fun ScaleBar() {
-  val prefs = rememberSystemRegionalPreferences()
-  // ...
-}
-```
+### Measurement system
 
-On Android, `rememberSystemRegionalPreferences()` reads from
-`LocalConfiguration.current` and recomposes on configuration changes. On Apple
-targets, it observes `NSCurrentLocaleDidChangeNotification`. On JVM and Web, it
-reads once per composition.
+- **Android:** `android.icu.util.LocaleData.getMeasurementSystem` (API 28+;
+  returns `null` on API 24–27).
+- **Apple (Native & macOS JVM):**
+  `NSLocale.currentLocale.objectForKey(NSLocaleMeasurementSystem)`.
+- **Linux (JVM & Native):** `nl_langinfo_l(_NL_MEASUREMENT_MEASUREMENT)` under
+  `LC_MEASUREMENT`. Distinguishes `Metric` (`1`) and `Us` (`2`) only; glibc has
+  no `Uk` value.
+- **Windows (JVM & Native):**
+  `GetLocaleInfoEx(LOCALE_NAME_USER_DEFAULT, LOCALE_IMEASURE | LOCALE_RETURN_NUMBER)`.
+  Distinguishes `Metric` (`0`) and `Us` (`1`) only; Win32 has no `Uk` value.
+- **Web (`js` / `wasmJs`):** `null` (browsers expose no measurement-system API;
+  use `RegionDefaults.measurementSystem(...)`).
 
-## Platform APIs & Behavior
+### First day of week
 
-| Preference             | Android                                                       | Apple (iOS/macOS Native & macOS JVM via FFM)                     | Linux (JVM FFM & Native glibc)                                               | Windows (JVM FFM & Native Win32)                                  | Web (`js` / `wasmJs`)                              |
-| ---------------------- | ------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------- | -------------------------------------------------- |
-| **Measurement system** | `android.icu.util.LocaleData.getMeasurementSystem` (API 28+)  | `NSLocale.currentLocale.objectForKey(NSLocaleMeasurementSystem)` | `nl_langinfo_l(_NL_MEASUREMENT_MEASUREMENT)` (`LC_MEASUREMENT`)              | `GetLocaleInfoEx(LOCALE_IMEASURE \| LOCALE_RETURN_NUMBER)`        | `null`                                             |
-| **First day of week**  | `androidx.core.text.util.LocalePreferences.getFirstDayOfWeek` | `NSCalendar.currentCalendar.firstWeekday`                        | `nl_langinfo_l(_NL_TIME_WEEK_1STDAY)` + `_NL_TIME_FIRST_WEEKDAY` (`LC_TIME`) | `GetLocaleInfoEx(LOCALE_IFIRSTDAYOFWEEK \| LOCALE_RETURN_NUMBER)` | `Intl.Locale.getWeekInfo().firstDay`               |
-| **Calendar type**      | `androidx.core.text.util.LocalePreferences.getCalendarType`   | `NSLocale.currentLocale.calendarIdentifier`                      | `null`                                                                       | `GetLocaleInfoEx(LOCALE_ICALENDARTYPE \| LOCALE_RETURN_NUMBER)`   | `Intl.DateTimeFormat().resolvedOptions().calendar` |
-| **Number separators**  | `android.icu.text.DecimalFormatSymbols`                       | `NSLocale.currentLocale.decimalSeparator` & `groupingSeparator`  | `nl_langinfo_l(RADIXCHAR)` & `THOUSEP` (`LC_NUMERIC`)                        | `GetLocaleInfoEx(LOCALE_SDECIMAL)` & `LOCALE_STHOUSAND`           | `Intl.NumberFormat().formatToParts(1000000.1)`     |
+- **Android:** `androidx.core.text.util.LocalePreferences.getFirstDayOfWeek`.
+- **Apple (Native & macOS JVM):** `NSCalendar.currentCalendar.firstWeekday`.
+- **Linux (JVM & Native):** `nl_langinfo_l(_NL_TIME_WEEK_1STDAY)` +
+  `nl_langinfo_l(_NL_TIME_FIRST_WEEKDAY)` under `LC_TIME`.
+- **Windows (JVM & Native):**
+  `GetLocaleInfoEx(LOCALE_NAME_USER_DEFAULT, LOCALE_IFIRSTDAYOFWEEK | LOCALE_RETURN_NUMBER)`.
+- **Web (`js` / `wasmJs`):** `Intl.Locale.prototype.getWeekInfo().firstDay`
+  (falls back to the legacy `weekInfo` getter; returns `null` on older runtimes
+  that lack both).
+
+### Calendar type
+
+Identifiers from every platform are normalized to lowercase Unicode BCP 47
+`-u-ca-` IDs (for example `"gregorian"` → `"gregory"`).
+
+- **Android:** `androidx.core.text.util.LocalePreferences.getCalendarType`.
+- **Apple (Native & macOS JVM):** `NSLocale.currentLocale.calendarIdentifier`
+  (maps `NSCalendarIdentifier*` strings to BCP 47 IDs).
+- **Linux (JVM & Native):** `null` (glibc has no calendar preference).
+- **Windows (JVM & Native):**
+  `GetLocaleInfoEx(LOCALE_NAME_USER_DEFAULT, LOCALE_ICALENDARTYPE | LOCALE_RETURN_NUMBER)`
+  (maps Win32 `CALID` integers to BCP 47 IDs).
+- **Web (`js` / `wasmJs`):** `Intl.DateTimeFormat().resolvedOptions().calendar`.
+
+### Number separators
+
+- **Android:** `android.icu.text.DecimalFormatSymbols` (`decimalSeparatorString`
+  / `groupingSeparatorString` on API 28+, `Char` properties on API 24–27).
+- **Apple (Native & macOS JVM):** `NSLocale.currentLocale.decimalSeparator` and
+  `groupingSeparator`.
+- **Linux (JVM & Native):** `nl_langinfo_l(RADIXCHAR)` and
+  `nl_langinfo_l(THOUSEP)` under `LC_NUMERIC`.
+- **Windows (JVM & Native):** `GetLocaleInfoEx` with `LOCALE_SDECIMAL` and
+  `LOCALE_STHOUSAND`.
+- **Web (`js` / `wasmJs`):** `Intl.NumberFormat().formatToParts(1000000.1)`.
+
+### Change notifications
+
+- **Android:** `Context.observeRegionalPreferences` registers a
+  `BroadcastReceiver` for `Intent.ACTION_LOCALE_CHANGED`.
+- **Apple (Native):** `NSNotificationCenter` observing
+  `NSCurrentLocaleDidChangeNotification`.
+- **Web (browser):** `window` `languagechange` event.
+- **Desktop JVM, Linux Native, Windows Native, Node.js:** `observe` returns a
+  no-op handle.
 
 ### Platform notes
 
-- **Android:**
-  - `LocaleData.getMeasurementSystem` requires API 28; on API 24–27
-    `measurementSystem()` returns `null`.
-  - `DecimalFormatSymbols.decimalSeparatorString` / `groupingSeparatorString`
-    are used on API 28+, falling back to `Char` separators on API 24–27.
-  - `LocalePreferences` returns `"gregorian"`, which is normalized to
-    `CalendarType.Gregorian` (`"gregory"`).
-- **Apple (Native & macOS JVM):**
-  - macOS JVM invokes `libobjc.A.dylib` and `Foundation.framework` directly over
-    FFM with no external native dependencies.
-  - `NSCalendarIdentifier*` strings (such as `"gregorian"`, `"islamicTabular"`,
-    `"republicOfChina"`) are normalized to Unicode BCP 47 `-u-ca-` identifiers.
-- **Linux (JVM & Native):**
-  - Uses glibc's thread-safe `newlocale` / `nl_langinfo_l` / `freelocale`
-    without mutating global process locale state.
-  - glibc's `LC_MEASUREMENT` distinguishes `Metric` (`1`) and `Us` (`2`) only;
-    it has no `Uk` value, and glibc has no calendar-type preference (`null`).
-  - On non-glibc environments (such as musl) where `_NL_*` extensions are
-    absent, unsupported queries return `null`.
-  - On JVM, environment-derived `LC_*` reads are cached for the process lifetime
-    because the process environment is immutable.
-- **Windows (JVM & Native):**
-  - Calls `kernel32` `GetLocaleInfoEx` with `LOCALE_NAME_USER_DEFAULT`.
-  - `LOCALE_IMEASURE` distinguishes `Metric` (`0`) and `Us` (`1`) only; it has
-    no `Uk` value.
-  - Win32 `CALID` integers are normalized to Unicode BCP 47 `-u-ca-`
-    identifiers.
-- **Web (`js` and `wasmJs`):**
-  - Browsers do not expose raw OS preference APIs. ECMA-402 `Intl` returns the
-    runtime's resolved regional values (reflecting OS settings where the browser
-    exposes them and locale defaults otherwise).
-  - `measurementSystem()` always returns `null`; resolve a fallback via
-    `RegionDefaults.measurementSystem(...)` if needed.
-  - `firstDayOfWeek()` uses `Intl.Locale.prototype.getWeekInfo()` (with fallback
-    to the legacy `weekInfo` getter) and returns `null` on older runtimes that
-    lack both.
+- **macOS JVM:** Calls `libobjc.A.dylib` and `Foundation.framework` directly
+  over JDK 25+ FFM with no external native dependencies.
+- **Linux:** Uses glibc's thread-safe `newlocale` / `nl_langinfo_l` /
+  `freelocale` without mutating global process locale state. On non-glibc
+  environments (such as musl) where `_NL_*` extensions are absent, unsupported
+  queries return `null`. On JVM, environment-derived `LC_*` reads are cached for
+  the process lifetime because the process environment is immutable.
+- **Web:** Browsers do not expose raw OS preference APIs; ECMA-402 `Intl`
+  returns the runtime's resolved regional values (reflecting OS settings where
+  the browser exposes them and locale defaults otherwise).
 
 ## Supported targets
 
-| Target                                       | `:core` | `:compose` |
-| -------------------------------------------- | :-----: | :--------: |
-| Android (`minSdk` 24)                        |   Yes   |    Yes     |
-| Desktop JVM (JDK 25+: macOS, Linux, Windows) |   Yes   |    Yes     |
-| `iosArm64`, `iosSimulatorArm64`              |   Yes   |    Yes     |
-| `macosArm64`                                 |   Yes   |    Yes     |
-| `linuxX64`, `linuxArm64`                     |   Yes   |     —      |
-| `mingwX64`                                   |   Yes   |     —      |
-| `js` (Browser & Node.js)                     |   Yes   |    Yes     |
-| `wasmJs` (Browser & Node.js)                 |   Yes   |    Yes     |
+- Android (`minSdk` 24)
+- Desktop JVM (JDK 25+: macOS, Linux, Windows)
+- `iosArm64`, `iosSimulatorArm64`
+- `macosArm64`
+- `linuxX64`, `linuxArm64`
+- `mingwX64`
+- `js` (Browser & Node.js)
+- `wasmJs` (Browser & Node.js)
 
 ## Non-goals
 
 - Shipping CLDR tables or locale-aware formatting (numbers, dates, currencies,
   plurals, collation).
 - Managing in-app language pickers or persistent key-value preferences.
+- Coupling to UI frameworks such as Compose (consumers can wrap `observe` or
+  Android `LocalConfiguration.current` directly).
 - Supporting pre-FFM JVMs (below JDK 25).
 
 ## Development

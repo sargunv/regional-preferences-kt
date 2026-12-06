@@ -1,16 +1,16 @@
 # regional-preferences-kt
 
-Kotlin Multiplatform library for reading OS-level regional preferences across
-Android, Desktop JVM (JDK 25+ FFM), Apple Native, Linux Native, Windows Native,
-JS, and WasmJS.
+Single-module Kotlin Multiplatform library (`dev.sargunv:regional-preferences`)
+for reading and observing OS-level regional preferences across Android, Desktop
+JVM (JDK 25+ FFM), Apple Native, Linux Native, Windows Native, JS, and WasmJS.
 
 ## Project map
 
 ```text
-core/                 Core KMP library (no Compose dependency)
-compose/              Optional Compose Multiplatform wrapper
+src/                  Multiplatform library sources and tests
+api/                  Committed Kotlin ABI dumps
 gradle/               Version catalog and Gradle wrapper
-VISION.md             Design, platform API matrix, and roadmap
+VISION.md             Design notes and planned follow-ups
 ```
 
 ## Dev tool commands
@@ -32,7 +32,8 @@ Run `mise tasks ls --all` for the full list.
 
 ## Project invariants
 
-- `core` must remain usable without Compose and without bundling CLDR tables.
+- Zero `commonMain` dependencies — no Compose, no Coroutines, and no bundled
+  CLDR tables.
 - Desktop JVM uses JDK 25+ `java.lang.foreign` (FFM) directly — no JNI, JNA, or
   LWJGL dependencies.
 - Every reader returns `null` rather than throwing when an OS API is unavailable
