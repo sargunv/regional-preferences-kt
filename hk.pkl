@@ -1,0 +1,16 @@
+amends "package://github.com/jdx/hk/releases/download/v2.15.0/hk@2.15.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.15.0/hk@2.15.0#/Builtins.pkl"
+
+steps {
+  ["dprint"] = (Builtins.dprint) {
+    batch = true
+  }
+  ["jactionlint"] = Builtins.jactionlint
+}
+
+hooks {
+  ["pre-commit"] {
+    fix = true
+    stash = "git"
+  }
+}

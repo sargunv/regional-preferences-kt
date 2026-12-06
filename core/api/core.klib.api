@@ -1,0 +1,137 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, linuxArm64, linuxX64, macosArm64, mingwX64, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <dev.sargunv.regional-preferences:core>
+final enum class dev.sargunv.regionalpreferences/DayOfWeek : kotlin/Enum<dev.sargunv.regionalpreferences/DayOfWeek> { // dev.sargunv.regionalpreferences/DayOfWeek|null[0]
+    enum entry Friday // dev.sargunv.regionalpreferences/DayOfWeek.Friday|null[0]
+    enum entry Monday // dev.sargunv.regionalpreferences/DayOfWeek.Monday|null[0]
+    enum entry Saturday // dev.sargunv.regionalpreferences/DayOfWeek.Saturday|null[0]
+    enum entry Sunday // dev.sargunv.regionalpreferences/DayOfWeek.Sunday|null[0]
+    enum entry Thursday // dev.sargunv.regionalpreferences/DayOfWeek.Thursday|null[0]
+    enum entry Tuesday // dev.sargunv.regionalpreferences/DayOfWeek.Tuesday|null[0]
+    enum entry Wednesday // dev.sargunv.regionalpreferences/DayOfWeek.Wednesday|null[0]
+
+    final val entries // dev.sargunv.regionalpreferences/DayOfWeek.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.sargunv.regionalpreferences/DayOfWeek> // dev.sargunv.regionalpreferences/DayOfWeek.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.sargunv.regionalpreferences/DayOfWeek // dev.sargunv.regionalpreferences/DayOfWeek.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.sargunv.regionalpreferences/DayOfWeek> // dev.sargunv.regionalpreferences/DayOfWeek.values|values#static(){}[0]
+}
+
+final enum class dev.sargunv.regionalpreferences/MeasurementSystem : kotlin/Enum<dev.sargunv.regionalpreferences/MeasurementSystem> { // dev.sargunv.regionalpreferences/MeasurementSystem|null[0]
+    enum entry Metric // dev.sargunv.regionalpreferences/MeasurementSystem.Metric|null[0]
+    enum entry Uk // dev.sargunv.regionalpreferences/MeasurementSystem.Uk|null[0]
+    enum entry Us // dev.sargunv.regionalpreferences/MeasurementSystem.Us|null[0]
+
+    final val entries // dev.sargunv.regionalpreferences/MeasurementSystem.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.sargunv.regionalpreferences/MeasurementSystem> // dev.sargunv.regionalpreferences/MeasurementSystem.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.sargunv.regionalpreferences/MeasurementSystem // dev.sargunv.regionalpreferences/MeasurementSystem.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.sargunv.regionalpreferences/MeasurementSystem> // dev.sargunv.regionalpreferences/MeasurementSystem.values|values#static(){}[0]
+}
+
+final class dev.sargunv.regionalpreferences/NumberSeparators { // dev.sargunv.regionalpreferences/NumberSeparators|null[0]
+    constructor <init>(kotlin/String, kotlin/String) // dev.sargunv.regionalpreferences/NumberSeparators.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+    final val decimal // dev.sargunv.regionalpreferences/NumberSeparators.decimal|{}decimal[0]
+        final fun <get-decimal>(): kotlin/String // dev.sargunv.regionalpreferences/NumberSeparators.decimal.<get-decimal>|<get-decimal>(){}[0]
+    final val grouping // dev.sargunv.regionalpreferences/NumberSeparators.grouping|{}grouping[0]
+        final fun <get-grouping>(): kotlin/String // dev.sargunv.regionalpreferences/NumberSeparators.grouping.<get-grouping>|<get-grouping>(){}[0]
+
+    final fun component1(): kotlin/String // dev.sargunv.regionalpreferences/NumberSeparators.component1|component1(){}[0]
+    final fun component2(): kotlin/String // dev.sargunv.regionalpreferences/NumberSeparators.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ...): dev.sargunv.regionalpreferences/NumberSeparators // dev.sargunv.regionalpreferences/NumberSeparators.copy|copy(kotlin.String;kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.sargunv.regionalpreferences/NumberSeparators.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.sargunv.regionalpreferences/NumberSeparators.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.sargunv.regionalpreferences/NumberSeparators.toString|toString(){}[0]
+}
+
+final class dev.sargunv.regionalpreferences/RegionalPreferences { // dev.sargunv.regionalpreferences/RegionalPreferences|null[0]
+    constructor <init>(dev.sargunv.regionalpreferences/MeasurementSystem? = ..., dev.sargunv.regionalpreferences/DayOfWeek? = ..., dev.sargunv.regionalpreferences/CalendarType? = ..., dev.sargunv.regionalpreferences/NumberSeparators? = ...) // dev.sargunv.regionalpreferences/RegionalPreferences.<init>|<init>(dev.sargunv.regionalpreferences.MeasurementSystem?;dev.sargunv.regionalpreferences.DayOfWeek?;dev.sargunv.regionalpreferences.CalendarType?;dev.sargunv.regionalpreferences.NumberSeparators?){}[0]
+
+    final val calendarType // dev.sargunv.regionalpreferences/RegionalPreferences.calendarType|{}calendarType[0]
+        final fun <get-calendarType>(): dev.sargunv.regionalpreferences/CalendarType? // dev.sargunv.regionalpreferences/RegionalPreferences.calendarType.<get-calendarType>|<get-calendarType>(){}[0]
+    final val firstDayOfWeek // dev.sargunv.regionalpreferences/RegionalPreferences.firstDayOfWeek|{}firstDayOfWeek[0]
+        final fun <get-firstDayOfWeek>(): dev.sargunv.regionalpreferences/DayOfWeek? // dev.sargunv.regionalpreferences/RegionalPreferences.firstDayOfWeek.<get-firstDayOfWeek>|<get-firstDayOfWeek>(){}[0]
+    final val measurementSystem // dev.sargunv.regionalpreferences/RegionalPreferences.measurementSystem|{}measurementSystem[0]
+        final fun <get-measurementSystem>(): dev.sargunv.regionalpreferences/MeasurementSystem? // dev.sargunv.regionalpreferences/RegionalPreferences.measurementSystem.<get-measurementSystem>|<get-measurementSystem>(){}[0]
+    final val numberSeparators // dev.sargunv.regionalpreferences/RegionalPreferences.numberSeparators|{}numberSeparators[0]
+        final fun <get-numberSeparators>(): dev.sargunv.regionalpreferences/NumberSeparators? // dev.sargunv.regionalpreferences/RegionalPreferences.numberSeparators.<get-numberSeparators>|<get-numberSeparators>(){}[0]
+
+    final fun component1(): dev.sargunv.regionalpreferences/MeasurementSystem? // dev.sargunv.regionalpreferences/RegionalPreferences.component1|component1(){}[0]
+    final fun component2(): dev.sargunv.regionalpreferences/DayOfWeek? // dev.sargunv.regionalpreferences/RegionalPreferences.component2|component2(){}[0]
+    final fun component3(): dev.sargunv.regionalpreferences/CalendarType? // dev.sargunv.regionalpreferences/RegionalPreferences.component3|component3(){}[0]
+    final fun component4(): dev.sargunv.regionalpreferences/NumberSeparators? // dev.sargunv.regionalpreferences/RegionalPreferences.component4|component4(){}[0]
+    final fun copy(dev.sargunv.regionalpreferences/MeasurementSystem? = ..., dev.sargunv.regionalpreferences/DayOfWeek? = ..., dev.sargunv.regionalpreferences/CalendarType? = ..., dev.sargunv.regionalpreferences/NumberSeparators? = ...): dev.sargunv.regionalpreferences/RegionalPreferences // dev.sargunv.regionalpreferences/RegionalPreferences.copy|copy(dev.sargunv.regionalpreferences.MeasurementSystem?;dev.sargunv.regionalpreferences.DayOfWeek?;dev.sargunv.regionalpreferences.CalendarType?;dev.sargunv.regionalpreferences.NumberSeparators?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.sargunv.regionalpreferences/RegionalPreferences.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.sargunv.regionalpreferences/RegionalPreferences.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.sargunv.regionalpreferences/RegionalPreferences.toString|toString(){}[0]
+}
+
+final value class dev.sargunv.regionalpreferences/CalendarType { // dev.sargunv.regionalpreferences/CalendarType|null[0]
+    constructor <init>(kotlin/String) // dev.sargunv.regionalpreferences/CalendarType.<init>|<init>(kotlin.String){}[0]
+
+    final val id // dev.sargunv.regionalpreferences/CalendarType.id|{}id[0]
+        final fun <get-id>(): kotlin/String // dev.sargunv.regionalpreferences/CalendarType.id.<get-id>|<get-id>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.sargunv.regionalpreferences/CalendarType.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.sargunv.regionalpreferences/CalendarType.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.sargunv.regionalpreferences/CalendarType.toString|toString(){}[0]
+
+    final object Companion { // dev.sargunv.regionalpreferences/CalendarType.Companion|null[0]
+        final val Buddhist // dev.sargunv.regionalpreferences/CalendarType.Companion.Buddhist|{}Buddhist[0]
+            final fun <get-Buddhist>(): dev.sargunv.regionalpreferences/CalendarType // dev.sargunv.regionalpreferences/CalendarType.Companion.Buddhist.<get-Buddhist>|<get-Buddhist>(){}[0]
+        final val Chinese // dev.sargunv.regionalpreferences/CalendarType.Companion.Chinese|{}Chinese[0]
+            final fun <get-Chinese>(): dev.sargunv.regionalpreferences/CalendarType // dev.sargunv.regionalpreferences/CalendarType.Companion.Chinese.<get-Chinese>|<get-Chinese>(){}[0]
+        final val Coptic // dev.sargunv.regionalpreferences/CalendarType.Companion.Coptic|{}Coptic[0]
+            final fun <get-Coptic>(): dev.sargunv.regionalpreferences/CalendarType // dev.sargunv.regionalpreferences/CalendarType.Companion.Coptic.<get-Coptic>|<get-Coptic>(){}[0]
+        final val Dangi // dev.sargunv.regionalpreferences/CalendarType.Companion.Dangi|{}Dangi[0]
+            final fun <get-Dangi>(): dev.sargunv.regionalpreferences/CalendarType // dev.sargunv.regionalpreferences/CalendarType.Companion.Dangi.<get-Dangi>|<get-Dangi>(){}[0]
+        final val Ethiopic // dev.sargunv.regionalpreferences/CalendarType.Companion.Ethiopic|{}Ethiopic[0]
+            final fun <get-Ethiopic>(): dev.sargunv.regionalpreferences/CalendarType // dev.sargunv.regionalpreferences/CalendarType.Companion.Ethiopic.<get-Ethiopic>|<get-Ethiopic>(){}[0]
+        final val EthiopicAmeteAlem // dev.sargunv.regionalpreferences/CalendarType.Companion.EthiopicAmeteAlem|{}EthiopicAmeteAlem[0]
+            final fun <get-EthiopicAmeteAlem>(): dev.sargunv.regionalpreferences/CalendarType // dev.sargunv.regionalpreferences/CalendarType.Companion.EthiopicAmeteAlem.<get-EthiopicAmeteAlem>|<get-EthiopicAmeteAlem>(){}[0]
+        final val Gregorian // dev.sargunv.regionalpreferences/CalendarType.Companion.Gregorian|{}Gregorian[0]
+            final fun <get-Gregorian>(): dev.sargunv.regionalpreferences/CalendarType // dev.sargunv.regionalpreferences/CalendarType.Companion.Gregorian.<get-Gregorian>|<get-Gregorian>(){}[0]
+        final val Hebrew // dev.sargunv.regionalpreferences/CalendarType.Companion.Hebrew|{}Hebrew[0]
+            final fun <get-Hebrew>(): dev.sargunv.regionalpreferences/CalendarType // dev.sargunv.regionalpreferences/CalendarType.Companion.Hebrew.<get-Hebrew>|<get-Hebrew>(){}[0]
+        final val Indian // dev.sargunv.regionalpreferences/CalendarType.Companion.Indian|{}Indian[0]
+            final fun <get-Indian>(): dev.sargunv.regionalpreferences/CalendarType // dev.sargunv.regionalpreferences/CalendarType.Companion.Indian.<get-Indian>|<get-Indian>(){}[0]
+        final val Islamic // dev.sargunv.regionalpreferences/CalendarType.Companion.Islamic|{}Islamic[0]
+            final fun <get-Islamic>(): dev.sargunv.regionalpreferences/CalendarType // dev.sargunv.regionalpreferences/CalendarType.Companion.Islamic.<get-Islamic>|<get-Islamic>(){}[0]
+        final val IslamicCivil // dev.sargunv.regionalpreferences/CalendarType.Companion.IslamicCivil|{}IslamicCivil[0]
+            final fun <get-IslamicCivil>(): dev.sargunv.regionalpreferences/CalendarType // dev.sargunv.regionalpreferences/CalendarType.Companion.IslamicCivil.<get-IslamicCivil>|<get-IslamicCivil>(){}[0]
+        final val IslamicRgsa // dev.sargunv.regionalpreferences/CalendarType.Companion.IslamicRgsa|{}IslamicRgsa[0]
+            final fun <get-IslamicRgsa>(): dev.sargunv.regionalpreferences/CalendarType // dev.sargunv.regionalpreferences/CalendarType.Companion.IslamicRgsa.<get-IslamicRgsa>|<get-IslamicRgsa>(){}[0]
+        final val IslamicTbla // dev.sargunv.regionalpreferences/CalendarType.Companion.IslamicTbla|{}IslamicTbla[0]
+            final fun <get-IslamicTbla>(): dev.sargunv.regionalpreferences/CalendarType // dev.sargunv.regionalpreferences/CalendarType.Companion.IslamicTbla.<get-IslamicTbla>|<get-IslamicTbla>(){}[0]
+        final val IslamicUmalqura // dev.sargunv.regionalpreferences/CalendarType.Companion.IslamicUmalqura|{}IslamicUmalqura[0]
+            final fun <get-IslamicUmalqura>(): dev.sargunv.regionalpreferences/CalendarType // dev.sargunv.regionalpreferences/CalendarType.Companion.IslamicUmalqura.<get-IslamicUmalqura>|<get-IslamicUmalqura>(){}[0]
+        final val Iso8601 // dev.sargunv.regionalpreferences/CalendarType.Companion.Iso8601|{}Iso8601[0]
+            final fun <get-Iso8601>(): dev.sargunv.regionalpreferences/CalendarType // dev.sargunv.regionalpreferences/CalendarType.Companion.Iso8601.<get-Iso8601>|<get-Iso8601>(){}[0]
+        final val Japanese // dev.sargunv.regionalpreferences/CalendarType.Companion.Japanese|{}Japanese[0]
+            final fun <get-Japanese>(): dev.sargunv.regionalpreferences/CalendarType // dev.sargunv.regionalpreferences/CalendarType.Companion.Japanese.<get-Japanese>|<get-Japanese>(){}[0]
+        final val Persian // dev.sargunv.regionalpreferences/CalendarType.Companion.Persian|{}Persian[0]
+            final fun <get-Persian>(): dev.sargunv.regionalpreferences/CalendarType // dev.sargunv.regionalpreferences/CalendarType.Companion.Persian.<get-Persian>|<get-Persian>(){}[0]
+        final val Roc // dev.sargunv.regionalpreferences/CalendarType.Companion.Roc|{}Roc[0]
+            final fun <get-Roc>(): dev.sargunv.regionalpreferences/CalendarType // dev.sargunv.regionalpreferences/CalendarType.Companion.Roc.<get-Roc>|<get-Roc>(){}[0]
+    }
+}
+
+final object dev.sargunv.regionalpreferences/RegionDefaults { // dev.sargunv.regionalpreferences/RegionDefaults|null[0]
+    final fun calendarType(kotlin/String?): dev.sargunv.regionalpreferences/CalendarType // dev.sargunv.regionalpreferences/RegionDefaults.calendarType|calendarType(kotlin.String?){}[0]
+    final fun firstDayOfWeek(kotlin/String?): dev.sargunv.regionalpreferences/DayOfWeek // dev.sargunv.regionalpreferences/RegionDefaults.firstDayOfWeek|firstDayOfWeek(kotlin.String?){}[0]
+    final fun measurementSystem(kotlin/String?): dev.sargunv.regionalpreferences/MeasurementSystem // dev.sargunv.regionalpreferences/RegionDefaults.measurementSystem|measurementSystem(kotlin.String?){}[0]
+}
+
+final object dev.sargunv.regionalpreferences/SystemRegionalPreferences { // dev.sargunv.regionalpreferences/SystemRegionalPreferences|null[0]
+    final fun calendarType(): dev.sargunv.regionalpreferences/CalendarType? // dev.sargunv.regionalpreferences/SystemRegionalPreferences.calendarType|calendarType(){}[0]
+    final fun firstDayOfWeek(): dev.sargunv.regionalpreferences/DayOfWeek? // dev.sargunv.regionalpreferences/SystemRegionalPreferences.firstDayOfWeek|firstDayOfWeek(){}[0]
+    final fun measurementSystem(): dev.sargunv.regionalpreferences/MeasurementSystem? // dev.sargunv.regionalpreferences/SystemRegionalPreferences.measurementSystem|measurementSystem(){}[0]
+    final fun numberSeparators(): dev.sargunv.regionalpreferences/NumberSeparators? // dev.sargunv.regionalpreferences/SystemRegionalPreferences.numberSeparators|numberSeparators(){}[0]
+    final fun read(): dev.sargunv.regionalpreferences/RegionalPreferences // dev.sargunv.regionalpreferences/SystemRegionalPreferences.read|read(){}[0]
+}

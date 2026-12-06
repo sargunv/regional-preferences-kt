@@ -1,0 +1,84 @@
+# https://mise.jdx.dev
+
+[settings]
+experimental = true
+pin = true
+lockfile = true
+lockfile_mode = "merge"
+lockfile_platforms = [
+  "linux-x64",
+  "linux-arm64",
+  "macos-arm64",
+  "windows-x64",
+  "windows-arm64",
+]
+
+[tools]
+"aqua:dprint/dprint" = "0.66.1"
+"aqua:jdx/hk" = "2.15.0"
+"aqua:jdx/jactionlint" = "2.7.0"
+"aqua:koalaman/shellcheck" = "0.12.0"
+"core:java" = "zulu-25.38.201.0"
+
+[hooks]
+postinstall = ["hk install --mise"]
+
+[tasks.check]
+description = "Run formatters and linters in report-only mode."
+run = "hk check --all"
+
+[tasks.fix]
+description = "Apply formatters and auto-fixable lints."
+run = "hk fix --all"
+
+[tasks.clean]
+description = "Remove Gradle build outputs."
+run = "./gradlew clean"
+
+[tasks."api:check"]
+description = "Check public Kotlin APIs against committed ABI dumps."
+run = "./gradlew checkKotlinAbi"
+
+[tasks."api:update"]
+description = "Update committed ABI dumps after an intentional API change."
+run = "./gradlew updateKotlinAbi"
+
+[tasks."test:jvm"]
+description = "Run JVM tests on this host OS."
+run = "./gradlew jvmTest"
+
+[tasks."test:android"]
+description = "Run Android host unit tests."
+run = "./gradlew testAndroidHostTest"
+
+[tasks."test:macos"]
+description = "Run macOS ARM64 Kotlin/Native tests."
+run = "./gradlew macosArm64Test"
+
+[tasks."test:ios"]
+description = "Run iOS simulator tests."
+run = "./gradlew iosSimulatorArm64Test"
+
+[tasks."test:linux"]
+description = "Run Linux Kotlin/Native tests."
+run = "./gradlew linuxX64Test"
+
+[tasks."test:windows"]
+description = "Run Windows MinGW Kotlin/Native tests."
+run = "./gradlew mingwX64Test"
+
+[tasks."test:js"]
+description = "Run Kotlin/JS tests in Node.js."
+run = "./gradlew jsNodeTest"
+
+[tasks."test:wasm"]
+description = "Run Kotlin/Wasm tests in Node.js."
+run = "./gradlew wasmJsNodeTest"
+
+[tasks."test:publishing"]
+description = "Publish to an isolated local Maven repository."
+run = '''
+repository="$PWD/build/test-maven-repository"
+rm -rf -- "$repository"
+./gradlew -Dmaven.repo.local="$repository" publishToMavenLocal
+'''

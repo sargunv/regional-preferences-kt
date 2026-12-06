@@ -1,0 +1,4 @@
+public final class dev/sargunv/regionalpreferences/compose/RememberSystemRegionalPreferences_androidKt {
+	public static final fun rememberSystemRegionalPreferences (Landroidx/compose/runtime/Composer;I)Ldev/sargunv/regionalpreferences/RegionalPreferences;
+}
+
