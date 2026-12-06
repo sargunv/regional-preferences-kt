@@ -10,7 +10,7 @@ JVM (JDK 25+ FFM), Apple Native, Linux Native, Windows Native, JS, and WasmJS.
 src/                  Multiplatform library sources and tests
 api/                  Committed Kotlin ABI dumps
 gradle/               Version catalog and Gradle wrapper
-VISION.md             Design notes and planned follow-ups
+TODO.md               Planned gaps and follow-ups
 ```
 
 ## Dev tool commands
