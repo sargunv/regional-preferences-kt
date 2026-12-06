@@ -66,10 +66,11 @@ val handle = SystemRegionalPreferences.observe { updated ->
 handle.close()
 ```
 
-This receives live updates on Apple native targets and in web browsers. On
-Android, listening for `Intent.ACTION_LOCALE_CHANGED` requires a `Context`, so
-use `context.observeRegionalPreferences { ... }` instead (or observe
-`LocalConfiguration.current` if you use Compose). On Desktop JVM, Linux Native,
+This receives live updates on Android, Apple native targets, and web browsers.
+On Android, the application `Context` is captured automatically via AndroidX App
+Startup; if your app disables App Startup, call
+`SystemRegionalPreferences.initialize(context)` in `Application.onCreate` (or
+use `context.observeRegionalPreferences { ... }`). On Desktop JVM, Linux Native,
 Windows Native, and Node.js, `observe` returns a no-op handle.
 
 ## Platform support
@@ -78,14 +79,14 @@ The library targets Android, Desktop JVM (macOS, Linux, Windows), iOS
 (`iosArm64`, `iosSimulatorArm64`), macOS Native (`macosArm64`), Linux Native
 (`linuxX64`, `linuxArm64`), Windows Native (`mingwX64`), JS, and WasmJS.
 
-| Platform               | Measurement | First day | Calendar | Separators |  Observe  |
-| ---------------------- | :---------: | :-------: | :------: | :--------: | :-------: |
-| Android                |   API 28+   |    Yes    |   Yes    |    Yes     | `Context` |
-| Apple (Native)         |     Yes     |    Yes    |   Yes    |    Yes     |    Yes    |
-| macOS (JVM)            |     Yes     |    Yes    |   Yes    |    Yes     |     —     |
-| Linux (JVM & Native)   | Metric / US |    Yes    |    —     |    Yes     |     —     |
-| Windows (JVM & Native) | Metric / US |    Yes    |   Yes    |    Yes     |     —     |
-| Web (`js` / `wasmJs`)  |      —      |  `Intl`   |  `Intl`  |   `Intl`   |  Browser  |
+| Platform               | Measurement | First day | Calendar | Separators | Observe |
+| ---------------------- | :---------: | :-------: | :------: | :--------: | :-----: |
+| Android                |   API 28+   |    Yes    |   Yes    |    Yes     |   Yes   |
+| Apple (Native)         |     Yes     |    Yes    |   Yes    |    Yes     |   Yes   |
+| macOS (JVM)            |     Yes     |    Yes    |   Yes    |    Yes     |    —    |
+| Linux (JVM & Native)   | Metric / US |    Yes    |    —     |    Yes     |    —    |
+| Windows (JVM & Native) | Metric / US |    Yes    |   Yes    |    Yes     |    —    |
+| Web (`js` / `wasmJs`)  |      —      |  `Intl`   |  `Intl`  |   `Intl`   | Browser |
 
 Exact OS calls and version details are documented in each function's KDoc. A few
 cross-platform differences are worth knowing up front:

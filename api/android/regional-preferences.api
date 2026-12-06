@@ -95,6 +95,13 @@ public final class dev/sargunv/regionalpreferences/RegionalPreferences {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/sargunv/regionalpreferences/RegionalPreferencesInitializer : androidx/startup/Initializer {
+	public fun <init> ()V
+	public synthetic fun create (Landroid/content/Context;)Ljava/lang/Object;
+	public fun create (Landroid/content/Context;)V
+	public fun dependencies ()Ljava/util/List;
+}
+
 public final class dev/sargunv/regionalpreferences/SystemRegionalPreferences {
 	public static final field INSTANCE Ldev/sargunv/regionalpreferences/SystemRegionalPreferences;
 	public final fun calendarType-Ktf1t-E ()Ljava/lang/String;
@@ -106,6 +113,7 @@ public final class dev/sargunv/regionalpreferences/SystemRegionalPreferences {
 }
 
 public final class dev/sargunv/regionalpreferences/SystemRegionalPreferences_androidKt {
+	public static final fun initialize (Ldev/sargunv/regionalpreferences/SystemRegionalPreferences;Landroid/content/Context;)V
 	public static final fun observeRegionalPreferences (Landroid/content/Context;Lkotlin/jvm/functions/Function1;)Ljava/lang/AutoCloseable;
 	public static final fun read (Ldev/sargunv/regionalpreferences/SystemRegionalPreferences;Ljava/util/Locale;)Ldev/sargunv/regionalpreferences/RegionalPreferences;
 }

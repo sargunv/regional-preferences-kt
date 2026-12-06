@@ -42,7 +42,7 @@ kotlin {
         }
     }
 
-    withHostTestBuilder {}.configure {}
+    withHostTestBuilder {}.configure { isIncludeAndroidResources = true }
 
     compilations.configureEach {
       compileTaskProvider.configure {
@@ -101,7 +101,10 @@ kotlin {
       )
       .forEach { it { languageSettings { optIn("kotlinx.cinterop.ExperimentalForeignApi") } } }
 
-    androidMain.dependencies { implementation(libs.androidx.core) }
+    androidMain.dependencies {
+      implementation(libs.androidx.core)
+      implementation(libs.androidx.startup)
+    }
 
     commonTest.dependencies { implementation(kotlin("test")) }
 

@@ -16,6 +16,8 @@ import dev.sargunv.regionalpreferences.internal.numberSeparatorsOrNull
 import java.util.Locale
 import java.util.concurrent.atomic.AtomicBoolean
 
+@Volatile private var applicationContext: Context? = null
+
 internal actual fun platformMeasurementSystem(): MeasurementSystem? =
   readMeasurementSystemForLocale(Locale.getDefault())
 
@@ -29,7 +31,17 @@ internal actual fun platformNumberSeparators(): NumberSeparators? =
   readNumberSeparatorsForLocale(Locale.getDefault())
 
 internal actual fun platformObserve(onChange: (RegionalPreferences) -> Unit): AutoCloseable =
-  AutoCloseable {}
+  applicationContext?.observeRegionalPreferences(onChange) ?: AutoCloseable {}
+
+/**
+ * Provides an Android [Context] for [SystemRegionalPreferences.observe].
+ *
+ * Called automatically at app startup by [RegionalPreferencesInitializer]. Only needed if your app
+ * disables AndroidX App Startup.
+ */
+public fun SystemRegionalPreferences.initialize(context: Context) {
+  applicationContext = context.applicationContext ?: context
+}
 
 /** Reads all supported regional preferences for a specific Android [locale]. */
 public fun SystemRegionalPreferences.read(locale: Locale): RegionalPreferences =

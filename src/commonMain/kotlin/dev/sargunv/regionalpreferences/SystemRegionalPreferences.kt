@@ -92,11 +92,11 @@ public object SystemRegionalPreferences {
    * no-op.
    *
    * Platform support:
+   * - Android: observes `Intent.ACTION_LOCALE_CHANGED` on the application context captured at
+   *   startup by `RegionalPreferencesInitializer` (call `SystemRegionalPreferences.initialize` if
+   *   AndroidX App Startup is disabled, or use `Context.observeRegionalPreferences`).
    * - Apple (iOS and macOS Native): observes `NSCurrentLocaleDidChangeNotification`.
    * - Web (browser): observes the `window` `languagechange` event.
-   * - Android: returns a no-op handle because listening for `Intent.ACTION_LOCALE_CHANGED` requires
-   *   a `Context`; use `Context.observeRegionalPreferences` (or in Compose, pass
-   *   `LocalConfiguration.current.locales[0]` to `SystemRegionalPreferences.read(locale)`).
    * - Desktop JVM, Linux Native, Windows Native, and Node.js: returns a no-op handle.
    */
   public fun observe(onChange: (RegionalPreferences) -> Unit): AutoCloseable =

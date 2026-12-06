@@ -6,6 +6,7 @@ import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -47,6 +48,34 @@ class SystemRegionalPreferencesAndroidTest {
     assertNotNull(prefs.firstDayOfWeek)
     assertNotNull(prefs.calendarType)
     assertNotNull(prefs.numberSeparators)
+  }
+
+  @Test
+  fun observesLocaleChangedViaCommonApiAutoInit() {
+    val app = RuntimeEnvironment.getApplication()
+    // Robolectric does not auto-launch manifest ContentProviders in library unit tests; trigger
+    // AndroidX InitializationProvider the way Android does at process startup to verify our
+    // manifest <meta-data> wiring and RegionalPreferencesInitializer end-to-end.
+    org.robolectric.Robolectric.buildContentProvider(
+        androidx.startup.InitializationProvider::class.java,
+      )
+      .create()
+    assertTrue(
+      androidx.startup.AppInitializer.getInstance(app)
+        .isEagerlyInitialized(RegionalPreferencesInitializer::class.java),
+    )
+    var notifications = 0
+    val handle = SystemRegionalPreferences.observe { notifications += 1 }
+
+    app.sendBroadcast(Intent(Intent.ACTION_LOCALE_CHANGED))
+    Shadows.shadowOf(Looper.getMainLooper()).idle()
+    assertEquals(1, notifications)
+
+    handle.close()
+    handle.close()
+    app.sendBroadcast(Intent(Intent.ACTION_LOCALE_CHANGED))
+    Shadows.shadowOf(Looper.getMainLooper()).idle()
+    assertEquals(1, notifications)
   }
 
   @Test
