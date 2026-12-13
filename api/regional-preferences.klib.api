@@ -5,7 +5,7 @@
 // - Show manifest properties: true
 // - Show declarations: true
 
-// Library unique name: <dev.sargunv:regional-preferences>
+// Library unique name: <dev.sargunv.regional-preferences:regional-preferences>
 final enum class dev.sargunv.regionalpreferences/DayOfWeek : kotlin/Enum<dev.sargunv.regionalpreferences/DayOfWeek> { // dev.sargunv.regionalpreferences/DayOfWeek|null[0]
     enum entry Friday // dev.sargunv.regionalpreferences/DayOfWeek.Friday|null[0]
     enum entry Monday // dev.sargunv.regionalpreferences/DayOfWeek.Monday|null[0]

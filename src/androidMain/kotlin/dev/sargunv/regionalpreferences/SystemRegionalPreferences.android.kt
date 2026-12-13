@@ -56,6 +56,9 @@ public fun SystemRegionalPreferences.read(locale: Locale): RegionalPreferences =
  * Registers a [BroadcastReceiver] on this [Context] for [Intent.ACTION_LOCALE_CHANGED] and invokes
  * [onChange] with freshly read [RegionalPreferences] when the system locale changes.
  *
+ * [onChange] runs on the main thread and receives preferences read for the first locale in this
+ * context's configuration.
+ *
  * Close the returned [AutoCloseable] to unregister the receiver. Closing more than once is a no-op.
  */
 public fun Context.observeRegionalPreferences(

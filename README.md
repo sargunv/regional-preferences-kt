@@ -18,7 +18,7 @@ Add the dependency to your common source set:
 kotlin {
   sourceSets {
     commonMain.dependencies {
-      implementation("dev.sargunv:regional-preferences:<version>")
+      implementation("dev.sargunv.regional-preferences:regional-preferences:<version>")
     }
   }
 }
@@ -71,7 +71,11 @@ On Android, the application `Context` is captured automatically via AndroidX App
 Startup; if your app disables App Startup, call
 `SystemRegionalPreferences.initialize(context)` in `Application.onCreate` (or
 use `context.observeRegionalPreferences { ... }`). On Desktop JVM, Linux Native,
-Windows Native, and Node.js, `observe` returns a no-op handle.
+Windows Native, Node.js, and web workers, `observe` returns a no-op handle.
+
+The callback runs on the main thread on Android and the web. On Apple targets it
+runs on whichever thread Foundation posts the change notification from, so
+dispatch to the main queue before updating UI.
 
 ## Platform support
 

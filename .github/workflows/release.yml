@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  push:
+    tags: [v*.*.*]
+
+permissions:
+  contents: read
+
+jobs:
+  publish-maven:
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    environment:
+      name: maven-central
+      url: https://central.sonatype.com/namespace/dev.sargunv.regional-preferences
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # .mise/bin/version-args reads the release tag off the checkout.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      - run: mise run publish:release
+        env:
+          ORG_GRADLE_PROJECT_mavenCentralUsername:
+            ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword:
+            ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.GPG_PRIVATE_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword:
+            ${{ secrets.GPG_PASSPHRASE }}

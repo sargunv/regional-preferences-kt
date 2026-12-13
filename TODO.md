@@ -29,4 +29,3 @@
 
 - Add browser test runs (in addition to Node.js) to exercise `window`
   `languagechange` observation.
-- Add a release workflow to publish tagged releases to Maven Central.

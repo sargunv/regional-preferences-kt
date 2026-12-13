@@ -25,6 +25,9 @@ jobs:
       - run:
           ./gradlew jvmTest linuxX64Test jsNodeTest wasmJsNodeTest
           testAndroidHostTest checkKotlinAbi
+      # The release workflow publishes from this runner, cross-compiling the
+      # Apple klibs, so check that every publication still builds here.
+      - run: mise run test:publishing
 
   macos:
     runs-on: macos-latest
