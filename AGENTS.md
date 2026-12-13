@@ -1,8 +1,9 @@
 # regional-preferences-kt
 
-Single-module Kotlin Multiplatform library (`dev.sargunv:regional-preferences`)
-for reading and observing OS-level regional preferences across Android, Desktop
-JVM (JDK 25+ FFM), Apple Native, Linux Native, Windows Native, JS, and WasmJS.
+Single-module Kotlin Multiplatform library
+(`dev.sargunv.regional-preferences:regional-preferences`) for reading and
+observing OS-level regional preferences across Android, Desktop JVM (JDK 25+
+FFM), Apple Native, Linux Native, Windows Native, JS, and WasmJS.
 
 ## Project map
 
@@ -27,6 +28,8 @@ TODO.md               Planned gaps and follow-ups
 - `mise run test:wasm` — Run Kotlin/Wasm tests
 - `mise run api:check` / `mise run api:update` — Verify or update Kotlin ABI
   dumps
+- `mise run test:publishing` — Publish to an isolated local Maven repository
+- `mise run version` — Print the version Gradle gets from Git tags
 
 Run `mise tasks ls --all` for the full list.
 
@@ -45,3 +48,10 @@ Run `mise tasks ls --all` for the full list.
   differences in plain prose.
 - KDoc carries the exact API contract: parameter meaning, lifecycle, platform
   limits, and the underlying OS APIs each reader calls.
+
+## Releasing
+
+Pushing a `vMAJOR.MINOR.PATCH` tag runs `.github/workflows/release.yml`, which
+publishes that version to Maven Central with `mise run publish:release`. The
+version comes from the tag through `.mise/bin/version-args`; `gradle.properties`
+holds only placeholders.

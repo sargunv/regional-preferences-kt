@@ -14,11 +14,28 @@ plugins {
   alias(libs.plugins.mavenPublish)
 }
 
-group = providers.gradleProperty("GROUP").get()
+group = "dev.sargunv.regional-preferences"
 
-version = providers.gradleProperty("VERSION_NAME").get()
+version = providers.gradleProperty("regionalPreferencesVersion").get()
+
+dokka {
+  dokkaSourceSets {
+    configureEach {
+      sourceLink {
+        // Dokka appends the source path with a leading slash.
+        val sourceRef = providers.gradleProperty("regionalPreferencesSourceRef").get()
+        remoteUrl("https://github.com/sargunv/regional-preferences-kt/tree/$sourceRef")
+        localDirectory = rootDir
+      }
+    }
+  }
+}
 
 mavenPublishing {
+  if (providers.gradleProperty("signingInMemoryKey").isPresent) {
+    signAllPublications()
+  }
+
   pom {
     name = "Regional Preferences"
     description = "Kotlin Multiplatform library for reading OS-level regional preferences."
