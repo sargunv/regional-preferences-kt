@@ -47,6 +47,16 @@ public final class dev/sargunv/regionalpreferences/DayOfWeek : java/lang/Enum {
 	public static fun values ()[Ldev/sargunv/regionalpreferences/DayOfWeek;
 }
 
+public final class dev/sargunv/regionalpreferences/HourCycle : java/lang/Enum {
+	public static final field H11 Ldev/sargunv/regionalpreferences/HourCycle;
+	public static final field H12 Ldev/sargunv/regionalpreferences/HourCycle;
+	public static final field H23 Ldev/sargunv/regionalpreferences/HourCycle;
+	public static final field H24 Ldev/sargunv/regionalpreferences/HourCycle;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/sargunv/regionalpreferences/HourCycle;
+	public static fun values ()[Ldev/sargunv/regionalpreferences/HourCycle;
+}
+
 public final class dev/sargunv/regionalpreferences/MeasurementSystem : java/lang/Enum {
 	public static final field Metric Ldev/sargunv/regionalpreferences/MeasurementSystem;
 	public static final field Uk Ldev/sargunv/regionalpreferences/MeasurementSystem;
@@ -78,17 +88,19 @@ public final class dev/sargunv/regionalpreferences/RegionDefaults {
 
 public final class dev/sargunv/regionalpreferences/RegionalPreferences {
 	public fun <init> ()V
-	public synthetic fun <init> (Ldev/sargunv/regionalpreferences/MeasurementSystem;Ldev/sargunv/regionalpreferences/DayOfWeek;Ljava/lang/String;Ldev/sargunv/regionalpreferences/NumberSeparators;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Ldev/sargunv/regionalpreferences/MeasurementSystem;Ldev/sargunv/regionalpreferences/DayOfWeek;Ljava/lang/String;Ldev/sargunv/regionalpreferences/NumberSeparators;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ldev/sargunv/regionalpreferences/MeasurementSystem;Ldev/sargunv/regionalpreferences/DayOfWeek;Ljava/lang/String;Ldev/sargunv/regionalpreferences/NumberSeparators;Ldev/sargunv/regionalpreferences/HourCycle;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ldev/sargunv/regionalpreferences/MeasurementSystem;Ldev/sargunv/regionalpreferences/DayOfWeek;Ljava/lang/String;Ldev/sargunv/regionalpreferences/NumberSeparators;Ldev/sargunv/regionalpreferences/HourCycle;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ldev/sargunv/regionalpreferences/MeasurementSystem;
 	public final fun component2 ()Ldev/sargunv/regionalpreferences/DayOfWeek;
 	public final fun component3-Ktf1t-E ()Ljava/lang/String;
 	public final fun component4 ()Ldev/sargunv/regionalpreferences/NumberSeparators;
-	public final fun copy-UcrnBo4 (Ldev/sargunv/regionalpreferences/MeasurementSystem;Ldev/sargunv/regionalpreferences/DayOfWeek;Ljava/lang/String;Ldev/sargunv/regionalpreferences/NumberSeparators;)Ldev/sargunv/regionalpreferences/RegionalPreferences;
-	public static synthetic fun copy-UcrnBo4$default (Ldev/sargunv/regionalpreferences/RegionalPreferences;Ldev/sargunv/regionalpreferences/MeasurementSystem;Ldev/sargunv/regionalpreferences/DayOfWeek;Ljava/lang/String;Ldev/sargunv/regionalpreferences/NumberSeparators;ILjava/lang/Object;)Ldev/sargunv/regionalpreferences/RegionalPreferences;
+	public final fun component5 ()Ldev/sargunv/regionalpreferences/HourCycle;
+	public final fun copy-tRVMVew (Ldev/sargunv/regionalpreferences/MeasurementSystem;Ldev/sargunv/regionalpreferences/DayOfWeek;Ljava/lang/String;Ldev/sargunv/regionalpreferences/NumberSeparators;Ldev/sargunv/regionalpreferences/HourCycle;)Ldev/sargunv/regionalpreferences/RegionalPreferences;
+	public static synthetic fun copy-tRVMVew$default (Ldev/sargunv/regionalpreferences/RegionalPreferences;Ldev/sargunv/regionalpreferences/MeasurementSystem;Ldev/sargunv/regionalpreferences/DayOfWeek;Ljava/lang/String;Ldev/sargunv/regionalpreferences/NumberSeparators;Ldev/sargunv/regionalpreferences/HourCycle;ILjava/lang/Object;)Ldev/sargunv/regionalpreferences/RegionalPreferences;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getCalendarType-Ktf1t-E ()Ljava/lang/String;
 	public final fun getFirstDayOfWeek ()Ldev/sargunv/regionalpreferences/DayOfWeek;
+	public final fun getHourCycle ()Ldev/sargunv/regionalpreferences/HourCycle;
 	public final fun getMeasurementSystem ()Ldev/sargunv/regionalpreferences/MeasurementSystem;
 	public final fun getNumberSeparators ()Ldev/sargunv/regionalpreferences/NumberSeparators;
 	public fun hashCode ()I
@@ -106,6 +118,7 @@ public final class dev/sargunv/regionalpreferences/SystemRegionalPreferences {
 	public static final field INSTANCE Ldev/sargunv/regionalpreferences/SystemRegionalPreferences;
 	public final fun calendarType-Ktf1t-E ()Ljava/lang/String;
 	public final fun firstDayOfWeek ()Ldev/sargunv/regionalpreferences/DayOfWeek;
+	public final fun hourCycle ()Ldev/sargunv/regionalpreferences/HourCycle;
 	public final fun measurementSystem ()Ldev/sargunv/regionalpreferences/MeasurementSystem;
 	public final fun numberSeparators ()Ldev/sargunv/regionalpreferences/NumberSeparators;
 	public final fun observe (Lkotlin/jvm/functions/Function1;)Ljava/lang/AutoCloseable;

@@ -1,6 +1,7 @@
 package dev.sargunv.regionalpreferences.internal
 
 import dev.sargunv.regionalpreferences.DayOfWeek
+import dev.sargunv.regionalpreferences.HourCycle
 import dev.sargunv.regionalpreferences.MeasurementSystem
 import dev.sargunv.regionalpreferences.NumberSeparators
 import java.lang.foreign.Arena
@@ -39,6 +40,7 @@ internal object LinuxRegionalPreferences {
   val environmentMeasurementSystem: MeasurementSystem? by lazy { measurementSystem() }
   val environmentFirstDayOfWeek: DayOfWeek? by lazy { firstDayOfWeek() }
   val environmentNumberSeparators: NumberSeparators? by lazy { numberSeparators() }
+  val environmentHourCycle: HourCycle? by lazy { hourCycle() }
 
   fun measurementSystem(localeName: String = ""): MeasurementSystem? =
     withPosixLocale(LcMeasurementMask, localeName) { locale ->
@@ -75,6 +77,13 @@ internal object LinuxRegionalPreferences {
       numberSeparatorsOrNull(decimal, grouping)
     }
 
+  fun hourCycle(localeName: String = ""): HourCycle? =
+    withPosixLocale(LcTimeMask, localeName) { locale ->
+      val result = nlLanginfoL.invokeWithArguments(TFmt, locale) as MemorySegment
+      if (result == MemorySegment.NULL) return@withPosixLocale null
+      hourCycleForStrftimeFormat(result.reinterpret(Long.MAX_VALUE).getString(0))
+    }
+
   private inline fun <T> withPosixLocale(
     categoryMask: Int,
     localeName: String,
@@ -109,6 +118,7 @@ internal object LinuxRegionalPreferences {
   private const val LcMeasurementMask = 1 shl LcMeasurement
   private const val RadixChar = LcNumeric shl 16
   private const val ThouSep = (LcNumeric shl 16) + 1
+  private const val TFmt = (LcTime shl 16) + 0x2A
   private const val NlTimeWeek1stDay = (LcTime shl 16) + 0x66
   private const val NlTimeFirstWeekday = (LcTime shl 16) + 0x68
   private const val NlMeasurementMeasurement = LcMeasurement shl 16

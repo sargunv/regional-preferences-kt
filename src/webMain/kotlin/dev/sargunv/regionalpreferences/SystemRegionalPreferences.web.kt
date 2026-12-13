@@ -2,6 +2,7 @@ package dev.sargunv.regionalpreferences
 
 import dev.sargunv.regionalpreferences.internal.calendarTypeForBcp47
 import dev.sargunv.regionalpreferences.internal.dayOfWeekForIso
+import dev.sargunv.regionalpreferences.internal.hourCycleForBcp47
 import dev.sargunv.regionalpreferences.internal.numberSeparatorsOrNull
 import kotlin.js.JsAny
 import kotlin.js.js
@@ -14,6 +15,8 @@ internal actual fun platformCalendarType(): CalendarType? = calendarTypeForBcp47
 
 internal actual fun platformNumberSeparators(): NumberSeparators? =
   numberSeparatorsOrNull(jsDecimalSeparator(), jsGroupingSeparator())
+
+internal actual fun platformHourCycle(): HourCycle? = hourCycleForBcp47(jsHourCycle())
 
 internal actual fun platformObserve(onChange: (RegionalPreferences) -> Unit): AutoCloseable {
   val listener =
@@ -104,6 +107,19 @@ private fun jsGroupingSeparator(): String? =
         const fmt = new Intl.NumberFormat();
         const part = fmt.formatToParts(1000000.1).find(p => p.type === "group");
         return part ? part.value : "";
+      } catch (e) {
+        return null;
+      }
+    })()""",
+  )
+
+private fun jsHourCycle(): String? =
+  js(
+    """(() => {
+      try {
+        const fmt = new Intl.DateTimeFormat(undefined, { hour: "numeric" });
+        const hc = fmt.resolvedOptions().hourCycle;
+        return typeof hc === "string" ? hc : null;
       } catch (e) {
         return null;
       }

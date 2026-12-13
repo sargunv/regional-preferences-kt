@@ -2,6 +2,7 @@ package dev.sargunv.regionalpreferences.internal
 
 import dev.sargunv.regionalpreferences.CalendarType
 import dev.sargunv.regionalpreferences.DayOfWeek
+import dev.sargunv.regionalpreferences.HourCycle
 import dev.sargunv.regionalpreferences.MeasurementSystem
 import dev.sargunv.regionalpreferences.NumberSeparators
 import java.lang.foreign.Arena
@@ -42,6 +43,10 @@ internal object WindowsRegionalPreferences {
     return numberSeparatorsOrNull(decimal, grouping)
   }
 
+  fun hourCycle(localeName: String? = null): HourCycle? =
+    hourCycleForWindowsTimeFormat(getLocaleString(localeName, LocaleSShortTime))
+      ?: hourCycleForWindowsTimeFormat(getLocaleString(localeName, LocaleSTimeFormat))
+
   private fun getLocaleInt(localeName: String?, lcType: Int): Int? = runCatching {
     Arena.ofConfined().use { arena ->
       val localeArg =
@@ -65,7 +70,7 @@ internal object WindowsRegionalPreferences {
       val localeArg =
         if (localeName == null) MemorySegment.NULL
         else arena.allocateFrom(localeName, StandardCharsets.UTF_16LE)
-      val bufferChars = 64
+      val bufferChars = 128
       val buffer = arena.allocate(ValueLayout.JAVA_CHAR, bufferChars.toLong())
       val written =
         getLocaleInfoEx.invokeWithArguments(localeArg, lcType, buffer, bufferChars) as Int
@@ -77,6 +82,8 @@ internal object WindowsRegionalPreferences {
   private const val LocaleIMeasure = 0x0000000D
   private const val LocaleSDecimal = 0x0000000E
   private const val LocaleSThousand = 0x0000000F
+  private const val LocaleSShortTime = 0x00000079
+  private const val LocaleSTimeFormat = 0x00001003
   private const val LocaleICalendarType = 0x00001009
   private const val LocaleIFirstDayOfWeek = 0x0000100C
   private const val LocaleReturnNumber = 0x20000000

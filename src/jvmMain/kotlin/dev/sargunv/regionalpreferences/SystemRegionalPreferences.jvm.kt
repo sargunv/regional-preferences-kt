@@ -53,5 +53,13 @@ internal actual fun platformNumberSeparators(): NumberSeparators? =
     HostOs.Other -> null
   }
 
+internal actual fun platformHourCycle(): HourCycle? =
+  when (hostOs) {
+    HostOs.Macos -> MacosRegionalPreferences.hourCycle()
+    HostOs.Linux -> LinuxRegionalPreferences.environmentHourCycle
+    HostOs.Windows -> WindowsRegionalPreferences.hourCycle()
+    HostOs.Other -> null
+  }
+
 internal actual fun platformObserve(onChange: (RegionalPreferences) -> Unit): AutoCloseable =
   AutoCloseable {}

@@ -2,6 +2,7 @@ package dev.sargunv.regionalpreferences.internal
 
 import dev.sargunv.regionalpreferences.CalendarType
 import dev.sargunv.regionalpreferences.DayOfWeek
+import dev.sargunv.regionalpreferences.HourCycle
 import dev.sargunv.regionalpreferences.MeasurementSystem
 import dev.sargunv.regionalpreferences.NumberSeparators
 
@@ -191,3 +192,99 @@ internal fun numberSeparatorsOrNull(decimal: String?, grouping: String?): Number
   if (decimal.isNullOrEmpty()) return null
   return NumberSeparators(decimal = decimal, grouping = grouping.orEmpty())
 }
+
+/** Maps Unicode BCP 47 / Android `LocalePreferences` / Web `Intl` hour-cycle identifiers. */
+internal fun hourCycleForBcp47(value: String?): HourCycle? =
+  when (value?.trim()?.lowercase()) {
+    "h11" -> HourCycle.H11
+    "h12" -> HourCycle.H12
+    "h23" -> HourCycle.H23
+    "h24" -> HourCycle.H24
+    else -> null
+  }
+
+/**
+ * Parses the hour cycle from a Unicode/ICU date-time pattern (such as
+ * `NSDateFormatter.dateFormatFromTemplate("j", 0, locale)`), ignoring single-quoted literals.
+ */
+internal fun hourCycleForUnicodePattern(pattern: String?): HourCycle? {
+  if (pattern == null) return null
+  var inQuote = false
+  for (ch in pattern) {
+    if (ch == '\'') {
+      inQuote = !inQuote
+    } else if (!inQuote) {
+      when (ch) {
+        'K' -> return HourCycle.H11
+        'h' -> return HourCycle.H12
+        'H' -> return HourCycle.H23
+        'k' -> return HourCycle.H24
+      }
+    }
+  }
+  return null
+}
+
+/**
+ * Parses the hour cycle from a Win32 time picture (`LOCALE_SSHORTTIME` / `LOCALE_STIMEFORMAT`),
+ * ignoring single-quoted literals.
+ */
+internal fun hourCycleForWindowsTimeFormat(pattern: String?): HourCycle? {
+  if (pattern == null) return null
+  var inQuote = false
+  for (ch in pattern) {
+    if (ch == '\'') {
+      inQuote = !inQuote
+    } else if (!inQuote) {
+      when (ch) {
+        'h' -> return HourCycle.H12
+        'H' -> return HourCycle.H23
+      }
+    }
+  }
+  return null
+}
+
+/**
+ * Parses the hour cycle from a POSIX/glibc `strftime` format string (`T_FMT`).
+ *
+ * Handles `%%` escapes, glibc flags (`-`, `_`, `0`, `^`, `#`, `+`), numeric field widths, and POSIX
+ * `E`/`O` modifiers.
+ */
+internal fun hourCycleForStrftimeFormat(format: String?): HourCycle? {
+  if (format == null) return null
+  var i = 0
+  while (i < format.length) {
+    if (format[i] != '%') {
+      i++
+      continue
+    }
+    i++
+    if (i >= format.length) break
+    if (format[i] == '%') {
+      i++
+      continue
+    }
+    while (i < format.length && isStrftimeFlagOrWidth(format[i])) {
+      i++
+    }
+    if (i < format.length && (format[i] == 'E' || format[i] == 'O')) {
+      i++
+    }
+    if (i >= format.length) break
+    when (format[i]) {
+      'I',
+      'l',
+      'r' -> return HourCycle.H12
+      'H',
+      'k',
+      'R',
+      'T' -> return HourCycle.H23
+    }
+    i++
+  }
+  return null
+}
+
+private fun isStrftimeFlagOrWidth(ch: Char): Boolean =
+  ch in '0'..'9' || ch == '-' || ch == '_' || ch == '^' || ch == '#' || ch == '+'

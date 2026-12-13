@@ -2,6 +2,7 @@ package dev.sargunv.regionalpreferences.internal
 
 import dev.sargunv.regionalpreferences.CalendarType
 import dev.sargunv.regionalpreferences.DayOfWeek
+import dev.sargunv.regionalpreferences.HourCycle
 import dev.sargunv.regionalpreferences.MeasurementSystem
 import dev.sargunv.regionalpreferences.NumberSeparators
 
@@ -40,6 +41,23 @@ internal object MacosRegionalPreferences {
       val decimal = ObjectiveC.utf8String(ObjectiveC.sendPointer(locale, "decimalSeparator"))
       val grouping = ObjectiveC.utf8String(ObjectiveC.sendPointer(locale, "groupingSeparator"))
       numberSeparatorsOrNull(decimal, grouping)
+    }
+  }
+    .getOrNull()
+
+  fun hourCycle(): HourCycle? = runCatching {
+    ObjectiveC.runInAutoreleasePool {
+      val locale = ObjectiveC.sendClassPointer("NSLocale", "currentLocale")
+      val template = ObjectiveC.nsString("j")
+      val pattern =
+        ObjectiveC.sendClassPointer(
+          "NSDateFormatter",
+          "dateFormatFromTemplate:options:locale:",
+          template,
+          0L,
+          locale,
+        )
+      hourCycleForUnicodePattern(ObjectiveC.utf8String(pattern))
     }
   }
     .getOrNull()

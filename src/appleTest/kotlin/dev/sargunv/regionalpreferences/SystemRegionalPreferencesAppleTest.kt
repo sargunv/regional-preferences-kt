@@ -16,6 +16,7 @@ class SystemRegionalPreferencesAppleTest {
     assertNotNull(prefs.calendarType)
     assertNotNull(prefs.numberSeparators)
     assertTrue(prefs.numberSeparators.decimal.isNotEmpty())
+    assertNotNull(prefs.hourCycle)
   }
 
   @Test

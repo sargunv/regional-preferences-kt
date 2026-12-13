@@ -1,6 +1,7 @@
 package dev.sargunv.regionalpreferences
 
 import dev.sargunv.regionalpreferences.internal.dayOfWeekForGlibc
+import dev.sargunv.regionalpreferences.internal.hourCycleForStrftimeFormat
 import dev.sargunv.regionalpreferences.internal.measurementSystemForGlibc
 import dev.sargunv.regionalpreferences.internal.numberSeparatorsOrNull
 import kotlinx.cinterop.ByteVar
@@ -24,6 +25,8 @@ internal actual fun platformFirstDayOfWeek(): DayOfWeek? = linuxFirstDayOfWeek()
 internal actual fun platformCalendarType(): CalendarType? = null
 
 internal actual fun platformNumberSeparators(): NumberSeparators? = linuxNumberSeparators()
+
+internal actual fun platformHourCycle(): HourCycle? = linuxHourCycle()
 
 internal actual fun platformObserve(onChange: (RegionalPreferences) -> Unit): AutoCloseable =
   AutoCloseable {}
@@ -50,6 +53,12 @@ internal fun linuxNumberSeparators(localeName: String = ""): NumberSeparators? =
     val decimal = callNlLanginfoL(RadixChar, locale)?.toKString()
     val grouping = callNlLanginfoL(ThouSep, locale)?.toKString()
     numberSeparatorsOrNull(decimal, grouping)
+  }
+
+internal fun linuxHourCycle(localeName: String = ""): HourCycle? =
+  withPosixLocale(LcTimeMask, localeName) { locale ->
+    val format = callNlLanginfoL(TFmt, locale)?.toKString()
+    hourCycleForStrftimeFormat(format)
   }
 
 private val nlLanginfoLFn: CPointer<CFunction<(Int, locale_t?) -> CPointer<ByteVar>?>>? by lazy {
@@ -85,6 +94,7 @@ private const val LcTimeMask = 1 shl LcTime
 private const val LcMeasurementMask = 1 shl LcMeasurement
 private const val RadixChar = LcNumeric shl 16
 private const val ThouSep = (LcNumeric shl 16) + 1
+private const val TFmt = (LcTime shl 16) + 0x2A
 private const val NlTimeWeek1stDay = (LcTime shl 16) + 0x66
 private const val NlTimeFirstWeekday = (LcTime shl 16) + 0x68
 private const val NlMeasurementMeasurement = LcMeasurement shl 16

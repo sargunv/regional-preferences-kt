@@ -2,10 +2,12 @@ package dev.sargunv.regionalpreferences
 
 import dev.sargunv.regionalpreferences.internal.calendarTypeForApple
 import dev.sargunv.regionalpreferences.internal.dayOfWeekForApple
+import dev.sargunv.regionalpreferences.internal.hourCycleForUnicodePattern
 import dev.sargunv.regionalpreferences.internal.measurementSystemForApple
 import dev.sargunv.regionalpreferences.internal.numberSeparatorsOrNull
 import platform.Foundation.NSCalendar
 import platform.Foundation.NSCurrentLocaleDidChangeNotification
+import platform.Foundation.NSDateFormatter
 import platform.Foundation.NSLocale
 import platform.Foundation.NSLocaleMeasurementSystem
 import platform.Foundation.NSNotificationCenter
@@ -34,6 +36,12 @@ internal actual fun platformCalendarType(): CalendarType? = runCatching {
 internal actual fun platformNumberSeparators(): NumberSeparators? = runCatching {
   val locale = NSLocale.currentLocale
   numberSeparatorsOrNull(locale.decimalSeparator, locale.groupingSeparator)
+}
+  .getOrNull()
+
+internal actual fun platformHourCycle(): HourCycle? = runCatching {
+  val pattern = NSDateFormatter.dateFormatFromTemplate("j", 0u, NSLocale.currentLocale)
+  hourCycleForUnicodePattern(pattern)
 }
   .getOrNull()
 

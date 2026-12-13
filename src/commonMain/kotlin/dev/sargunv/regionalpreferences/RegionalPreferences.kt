@@ -9,4 +9,5 @@ public data class RegionalPreferences(
   public val firstDayOfWeek: DayOfWeek? = null,
   public val calendarType: CalendarType? = null,
   public val numberSeparators: NumberSeparators? = null,
+  public val hourCycle: HourCycle? = null,
 )

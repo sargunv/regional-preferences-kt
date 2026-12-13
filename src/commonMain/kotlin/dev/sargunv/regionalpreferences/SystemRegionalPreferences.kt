@@ -19,6 +19,7 @@ public object SystemRegionalPreferences {
       firstDayOfWeek = firstDayOfWeek(),
       calendarType = calendarType(),
       numberSeparators = numberSeparators(),
+      hourCycle = hourCycle(),
     )
 
   /**
@@ -75,16 +76,33 @@ public object SystemRegionalPreferences {
   public fun numberSeparators(): NumberSeparators? = platformNumberSeparators()
 
   /**
+   * Reads the user's [HourCycle].
+   *
+   * - Android: `Settings.System.TIME_12_24` when the application context is initialized, falling
+   *   back to `androidx.core.text.util.LocalePreferences.getHourCycle`.
+   * - Apple (Native and macOS JVM): `NSDateFormatter.dateFormatFromTemplate("j", 0, locale)` for
+   *   `NSLocale.currentLocale`.
+   * - Linux (JVM and Native): glibc `T_FMT` for `LC_TIME`. Never [HourCycle.H11] or
+   *   [HourCycle.H24]. Does not reflect desktop-specific overrides such as GNOME's `clock-format`.
+   * - Windows (JVM and Native): `GetLocaleInfoEx` with `LOCALE_NAME_USER_DEFAULT` and
+   *   `LOCALE_SSHORTTIME`, falling back to `LOCALE_STIMEFORMAT`. Never [HourCycle.H11] or
+   *   [HourCycle.H24].
+   * - Web: `Intl.DateTimeFormat(undefined, { hour: "numeric" }).resolvedOptions().hourCycle`.
+   */
+  public fun hourCycle(): HourCycle? = platformHourCycle()
+
+  /**
    * Calls [onChange] with freshly read preferences whenever the platform reports a locale change,
    * until the returned handle is closed. Closing it again does nothing.
    *
    * [onChange] isn't called on registration; use [read] for the current value.
    *
-   * - Android: listens for `Intent.ACTION_LOCALE_CHANGED`, which the system sends when the device
-   *   locale list changes, but not when the app sets its own locale. Calls [onChange] on the main
-   *   thread. The receiver needs the application context, which `RegionalPreferencesInitializer`
-   *   captures through AndroidX App Startup. If the app disables App Startup, call
-   *   `SystemRegionalPreferences.initialize` first, or the handle does nothing.
+   * - Android: listens for `Intent.ACTION_LOCALE_CHANGED` and `Intent.ACTION_TIME_CHANGED`, which
+   *   the system sends when the device locale list or 12/24-hour clock setting changes, but not
+   *   when the app sets its own locale. Calls [onChange] on the main thread. The receiver needs the
+   *   application context, which `RegionalPreferencesInitializer` captures through AndroidX App
+   *   Startup. If the app disables App Startup, call `SystemRegionalPreferences.initialize` first,
+   *   or the handle does nothing.
    * - Apple (Native): listens for `NSCurrentLocaleDidChangeNotification`, and calls [onChange] on
    *   the thread that posted it, which may not be the main thread.
    * - Web: listens for the `window` `languagechange` event, which fires when `navigator.languages`
@@ -103,5 +121,7 @@ internal expect fun platformFirstDayOfWeek(): DayOfWeek?
 internal expect fun platformCalendarType(): CalendarType?
 
 internal expect fun platformNumberSeparators(): NumberSeparators?
+
+internal expect fun platformHourCycle(): HourCycle?
 
 internal expect fun platformObserve(onChange: (RegionalPreferences) -> Unit): AutoCloseable

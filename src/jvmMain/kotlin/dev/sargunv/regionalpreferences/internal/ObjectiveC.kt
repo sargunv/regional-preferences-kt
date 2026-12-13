@@ -87,6 +87,14 @@ internal object ObjectiveC {
   fun sendClassPointer(className: String, selectorName: String): MemorySegment =
     sendPointer(cls(className), selectorName)
 
+  fun sendClassPointer(
+    className: String,
+    selectorName: String,
+    arg1: MemorySegment,
+    arg2: Long,
+    arg3: MemorySegment,
+  ): MemorySegment = sendPointer(cls(className), selectorName, arg1, arg2, arg3)
+
   fun sendPointer(receiver: MemorySegment, selectorName: String): MemorySegment {
     val sel = selector(selectorName)
     val imp = implementation(receiver, sel, selectorName)
@@ -116,6 +124,30 @@ internal object ObjectiveC {
         ),
       )
     return handle.invokeWithArguments(receiver, sel, argument) as MemorySegment
+  }
+
+  fun sendPointer(
+    receiver: MemorySegment,
+    selectorName: String,
+    arg1: MemorySegment,
+    arg2: Long,
+    arg3: MemorySegment,
+  ): MemorySegment {
+    val sel = selector(selectorName)
+    val imp = implementation(receiver, sel, selectorName)
+    val handle =
+      linker.downcallHandle(
+        imp,
+        FunctionDescriptor.of(
+          ValueLayout.ADDRESS,
+          ValueLayout.ADDRESS,
+          ValueLayout.ADDRESS,
+          ValueLayout.ADDRESS,
+          ValueLayout.JAVA_LONG,
+          ValueLayout.ADDRESS,
+        ),
+      )
+    return handle.invokeWithArguments(receiver, sel, arg1, arg2, arg3) as MemorySegment
   }
 
   fun sendLong(receiver: MemorySegment, selectorName: String): Long {
