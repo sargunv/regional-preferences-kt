@@ -1,11 +1,11 @@
 package dev.sargunv.regionalpreferences
 
 /**
- * Separators used when formatting decimal numbers.
+ * The separators used to format numbers.
  *
- * @property decimal Decimal radix separator (for example `"."` or `","`). Always non-empty.
- * @property grouping Digit grouping (thousands) separator (for example `","`, `"."`, or
- *   `"\u00A0"`). May be empty if the active regional format does not group digits.
+ * @property decimal The decimal separator, such as `"."` or `","`. Readers never return it empty.
+ * @property grouping The digit group separator, such as `","`, `"."`, or a no-break space. Empty
+ *   when the regional format doesn't group digits.
  */
 public data class NumberSeparators(
   public val decimal: String,

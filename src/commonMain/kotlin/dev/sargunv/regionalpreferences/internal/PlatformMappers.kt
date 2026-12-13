@@ -143,7 +143,7 @@ internal fun calendarTypeForBcp47(value: String?): CalendarType? {
   }
 }
 
-/** Maps Apple `NSCalendarIdentifier` values to canonical Unicode BCP 47 [CalendarType]s. */
+/** Maps Apple `NSCalendarIdentifier` values to BCP 47 [CalendarType]s. */
 internal fun calendarTypeForApple(identifier: String?): CalendarType? {
   val raw = identifier?.trim()?.ifEmpty { null } ?: return null
   return when (raw) {
