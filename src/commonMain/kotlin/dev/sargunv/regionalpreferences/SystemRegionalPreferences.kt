@@ -89,15 +89,25 @@ public object SystemRegionalPreferences {
    * notifies that regional preferences may have changed.
    *
    * Close the returned [AutoCloseable] to unregister the listener. Closing more than once is a
-   * no-op.
+   * no-op. [onChange] is not called with the current preferences on registration; call [read] for
+   * the initial value.
    *
-   * Platform support:
-   * - Android: observes `Intent.ACTION_LOCALE_CHANGED` on the application context captured at
-   *   startup by `RegionalPreferencesInitializer` (call `SystemRegionalPreferences.initialize` if
-   *   AndroidX App Startup is disabled, or use `Context.observeRegionalPreferences`).
-   * - Apple (iOS and macOS Native): observes `NSCurrentLocaleDidChangeNotification`.
-   * - Web (browser): observes the `window` `languagechange` event.
-   * - Desktop JVM, Linux Native, Windows Native, and Node.js: returns a no-op handle.
+   * Platforms with live updates, and the thread [onChange] runs on:
+   * - Android: observes `Intent.ACTION_LOCALE_CHANGED`, which the system sends when the device
+   *   locale list changes, but not when an app sets its own locale through per-app language
+   *   preferences. Registers on the application context that `RegionalPreferencesInitializer`
+   *   captures at startup through AndroidX App Startup. If App Startup is disabled, call
+   *   `SystemRegionalPreferences.initialize` first, or use `Context.observeRegionalPreferences`;
+   *   until then, this returns a no-op handle. [onChange] runs on the main thread.
+   * - Apple (iOS and macOS Native): observes `NSCurrentLocaleDidChangeNotification`. [onChange]
+   *   runs synchronously on whichever thread Foundation posts the notification from, which Apple
+   *   does not document and may not be the main thread. Dispatch to the main queue before touching
+   *   UI.
+   * - Web (JS and WasmJS in a browser window): observes the `window` `languagechange` event, which
+   *   fires when `navigator.languages` changes. [onChange] runs on the page's main thread.
+   *
+   * Platforms that return a no-op handle and never call [onChange]: Desktop JVM (including macOS),
+   * Linux Native, Windows Native, Node.js, and web workers.
    */
   public fun observe(onChange: (RegionalPreferences) -> Unit): AutoCloseable =
     platformObserve(onChange)
