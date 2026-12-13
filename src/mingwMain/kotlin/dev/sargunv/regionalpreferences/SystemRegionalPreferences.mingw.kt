@@ -2,6 +2,7 @@ package dev.sargunv.regionalpreferences
 
 import dev.sargunv.regionalpreferences.internal.calendarTypeForWindows
 import dev.sargunv.regionalpreferences.internal.dayOfWeekForWindows
+import dev.sargunv.regionalpreferences.internal.hourCycleForWindowsTimeFormat
 import dev.sargunv.regionalpreferences.internal.measurementSystemForWindows
 import dev.sargunv.regionalpreferences.internal.numberSeparatorsOrNull
 import kotlinx.cinterop.UIntVar
@@ -19,7 +20,9 @@ import platform.windows.LOCALE_IFIRSTDAYOFWEEK
 import platform.windows.LOCALE_IMEASURE
 import platform.windows.LOCALE_RETURN_NUMBER
 import platform.windows.LOCALE_SDECIMAL
+import platform.windows.LOCALE_SSHORTTIME
 import platform.windows.LOCALE_STHOUSAND
+import platform.windows.LOCALE_STIMEFORMAT
 
 internal actual fun platformMeasurementSystem(): MeasurementSystem? = windowsMeasurementSystem()
 
@@ -28,6 +31,8 @@ internal actual fun platformFirstDayOfWeek(): DayOfWeek? = windowsFirstDayOfWeek
 internal actual fun platformCalendarType(): CalendarType? = windowsCalendarType()
 
 internal actual fun platformNumberSeparators(): NumberSeparators? = windowsNumberSeparators()
+
+internal actual fun platformHourCycle(): HourCycle? = windowsHourCycle()
 
 internal actual fun platformObserve(onChange: (RegionalPreferences) -> Unit): AutoCloseable =
   AutoCloseable {}
@@ -47,6 +52,10 @@ internal fun windowsNumberSeparators(localeName: String? = null): NumberSeparato
   return numberSeparatorsOrNull(decimal, grouping)
 }
 
+internal fun windowsHourCycle(localeName: String? = null): HourCycle? =
+  hourCycleForWindowsTimeFormat(getLocaleString(localeName, LOCALE_SSHORTTIME.toUInt()))
+    ?: hourCycleForWindowsTimeFormat(getLocaleString(localeName, LOCALE_STIMEFORMAT.toUInt()))
+
 private fun getLocaleInt(localeName: String?, lcType: UInt): Int? = runCatching {
   memScoped {
     val result = alloc<UIntVar>()
@@ -64,7 +73,7 @@ private fun getLocaleInt(localeName: String?, lcType: UInt): Int? = runCatching 
 
 private fun getLocaleString(localeName: String?, lcType: UInt): String? = runCatching {
   memScoped {
-    val bufferSize = 64
+    val bufferSize = 128
     val buffer = allocArray<UShortVar>(bufferSize)
     val written = GetLocaleInfoEx(localeName, lcType, buffer, bufferSize)
     if (written <= 0) null else buffer.toKStringFromUtf16()

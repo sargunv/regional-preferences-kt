@@ -21,6 +21,7 @@ class SystemRegionalPreferencesJvmTest {
         assertNotNull(prefs.calendarType)
         assertNotNull(prefs.numberSeparators)
         assertTrue(prefs.numberSeparators.decimal.isNotEmpty())
+        assertNotNull(prefs.hourCycle)
       }
       osName.startsWith("Linux", ignoreCase = true) -> {
         assertNotNull(prefs.measurementSystem)
@@ -28,6 +29,7 @@ class SystemRegionalPreferencesJvmTest {
         assertNull(prefs.calendarType)
         assertNotNull(prefs.numberSeparators)
         assertTrue(prefs.numberSeparators.decimal.isNotEmpty())
+        assertNotNull(prefs.hourCycle)
       }
       osName.startsWith("Windows", ignoreCase = true) -> {
         assertNotNull(prefs.measurementSystem)
@@ -35,6 +37,7 @@ class SystemRegionalPreferencesJvmTest {
         assertNotNull(prefs.calendarType)
         assertNotNull(prefs.numberSeparators)
         assertTrue(prefs.numberSeparators.decimal.isNotEmpty())
+        assertNotNull(prefs.hourCycle)
       }
     }
   }
@@ -45,7 +48,9 @@ class SystemRegionalPreferencesJvmTest {
     assertEquals(MeasurementSystem.Metric, LinuxRegionalPreferences.measurementSystem("C"))
     assertEquals(DayOfWeek.Sunday, LinuxRegionalPreferences.firstDayOfWeek("C"))
     assertEquals(NumberSeparators(".", ""), LinuxRegionalPreferences.numberSeparators("C"))
+    assertEquals(HourCycle.H23, LinuxRegionalPreferences.hourCycle("C"))
     assertNull(LinuxRegionalPreferences.measurementSystem("definitely_not_a_locale"))
+    assertNull(LinuxRegionalPreferences.hourCycle("definitely_not_a_locale"))
 
     // If en_US.UTF-8 is installed on the host, verify its values too.
     LinuxRegionalPreferences.measurementSystem("en_US.UTF-8")?.let { measurement ->
@@ -55,6 +60,7 @@ class SystemRegionalPreferencesJvmTest {
         NumberSeparators(".", ","),
         LinuxRegionalPreferences.numberSeparators("en_US.UTF-8"),
       )
+      assertEquals(HourCycle.H12, LinuxRegionalPreferences.hourCycle("en_US.UTF-8"))
     }
   }
 
@@ -65,11 +71,13 @@ class SystemRegionalPreferencesJvmTest {
     assertEquals(DayOfWeek.Sunday, WindowsRegionalPreferences.firstDayOfWeek("en-US"))
     assertEquals(CalendarType.Gregorian, WindowsRegionalPreferences.calendarType("en-US"))
     assertEquals(NumberSeparators(".", ","), WindowsRegionalPreferences.numberSeparators("en-US"))
+    assertEquals(HourCycle.H12, WindowsRegionalPreferences.hourCycle("en-US"))
 
     assertEquals(MeasurementSystem.Metric, WindowsRegionalPreferences.measurementSystem("de-DE"))
     assertEquals(DayOfWeek.Monday, WindowsRegionalPreferences.firstDayOfWeek("de-DE"))
     assertEquals(CalendarType.Gregorian, WindowsRegionalPreferences.calendarType("de-DE"))
     assertEquals(NumberSeparators(",", "."), WindowsRegionalPreferences.numberSeparators("de-DE"))
+    assertEquals(HourCycle.H23, WindowsRegionalPreferences.hourCycle("de-DE"))
 
     assertEquals(CalendarType.Buddhist, WindowsRegionalPreferences.calendarType("th-TH"))
   }

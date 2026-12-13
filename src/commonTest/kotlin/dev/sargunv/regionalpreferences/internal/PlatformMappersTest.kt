@@ -2,6 +2,7 @@ package dev.sargunv.regionalpreferences.internal
 
 import dev.sargunv.regionalpreferences.CalendarType
 import dev.sargunv.regionalpreferences.DayOfWeek
+import dev.sargunv.regionalpreferences.HourCycle
 import dev.sargunv.regionalpreferences.MeasurementSystem
 import dev.sargunv.regionalpreferences.NumberSeparators
 import kotlin.test.Test
@@ -97,5 +98,61 @@ class PlatformMappersTest {
     assertEquals(NumberSeparators(".", ""), numberSeparatorsOrNull(".", ""))
     assertNull(numberSeparatorsOrNull("", ","))
     assertNull(numberSeparatorsOrNull(null, ","))
+  }
+
+  @Test
+  fun hourCycleBcp47Mapping() {
+    assertEquals(HourCycle.H11, hourCycleForBcp47("h11"))
+    assertEquals(HourCycle.H12, hourCycleForBcp47("H12"))
+    assertEquals(HourCycle.H23, hourCycleForBcp47(" h23 "))
+    assertEquals(HourCycle.H24, hourCycleForBcp47("h24"))
+    assertNull(hourCycleForBcp47(""))
+    assertNull(hourCycleForBcp47(null))
+    assertNull(hourCycleForBcp47("h99"))
+  }
+
+  @Test
+  fun hourCycleUnicodePatternMapping() {
+    assertEquals(HourCycle.H11, hourCycleForUnicodePattern("a K"))
+    assertEquals(HourCycle.H12, hourCycleForUnicodePattern("h a"))
+    assertEquals(HourCycle.H23, hourCycleForUnicodePattern("HH"))
+    assertEquals(HourCycle.H24, hourCycleForUnicodePattern("k"))
+    assertEquals(HourCycle.H23, hourCycleForUnicodePattern("'h' HH:mm"))
+    assertEquals(HourCycle.H12, hourCycleForUnicodePattern("''h:mm a"))
+    assertEquals(HourCycle.H23, hourCycleForUnicodePattern("'it''s h' H:mm"))
+    assertNull(hourCycleForUnicodePattern("'hH'"))
+    assertNull(hourCycleForUnicodePattern("mm:ss"))
+    assertNull(hourCycleForUnicodePattern(null))
+  }
+
+  @Test
+  fun hourCycleWindowsTimeFormatMapping() {
+    assertEquals(HourCycle.H12, hourCycleForWindowsTimeFormat("h:mm tt"))
+    assertEquals(HourCycle.H23, hourCycleForWindowsTimeFormat("HH:mm"))
+    assertEquals(HourCycle.H23, hourCycleForWindowsTimeFormat("'h' HH:mm"))
+    assertEquals(HourCycle.H23, hourCycleForWindowsTimeFormat("kl. HH:mm"))
+    assertNull(hourCycleForWindowsTimeFormat("K:mm"))
+    assertNull(hourCycleForWindowsTimeFormat("'h' mm:ss"))
+    assertNull(hourCycleForWindowsTimeFormat(null))
+  }
+
+  @Test
+  fun hourCycleStrftimeFormatMapping() {
+    assertEquals(HourCycle.H23, hourCycleForStrftimeFormat("%H:%M:%S"))
+    assertEquals(HourCycle.H23, hourCycleForStrftimeFormat("%T"))
+    assertEquals(HourCycle.H23, hourCycleForStrftimeFormat("%R"))
+    assertEquals(HourCycle.H23, hourCycleForStrftimeFormat("%_k:%M"))
+    assertEquals(HourCycle.H23, hourCycleForStrftimeFormat("%OH:%OM:%OS"))
+    assertEquals(HourCycle.H12, hourCycleForStrftimeFormat("%r"))
+    assertEquals(HourCycle.H12, hourCycleForStrftimeFormat("%I:%M:%S %p"))
+    assertEquals(HourCycle.H12, hourCycleForStrftimeFormat("%-l:%M %p"))
+    assertEquals(HourCycle.H12, hourCycleForStrftimeFormat("%OI:%OM %p"))
+    assertEquals(HourCycle.H12, hourCycleForStrftimeFormat("%p %02I:%M"))
+    assertEquals(HourCycle.H12, hourCycleForStrftimeFormat("%%H %I"))
+    assertNull(hourCycleForStrftimeFormat("%%H"))
+    assertNull(hourCycleForStrftimeFormat("%M:%S"))
+    assertNull(hourCycleForStrftimeFormat("%"))
+    assertNull(hourCycleForStrftimeFormat("%O"))
+    assertNull(hourCycleForStrftimeFormat(null))
   }
 }

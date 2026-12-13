@@ -1,8 +1,8 @@
 # Regional Preferences
 
 A Kotlin Multiplatform library for reading the user's regional settings from the
-operating system: measurement system, first day of the week, calendar type, and
-number separators.
+operating system: measurement system, first day of the week, calendar type,
+number separators, and hour cycle.
 
 Unlike locale libraries that look up CLDR defaults from a language tag, this
 library queries the platform's own regional preference APIs directly. That is
@@ -83,14 +83,14 @@ The library targets Android, Desktop JVM (macOS, Linux, Windows), iOS
 (`iosArm64`, `iosSimulatorArm64`), macOS Native (`macosArm64`), Linux Native
 (`linuxX64`, `linuxArm64`), Windows Native (`mingwX64`), JS, and WasmJS.
 
-| Platform               | Measurement | First day | Calendar | Separators | Observe |
-| ---------------------- | :---------: | :-------: | :------: | :--------: | :-----: |
-| Android                |   API 28+   |    Yes    |   Yes    |    Yes     |   Yes   |
-| Apple (Native)         |     Yes     |    Yes    |   Yes    |    Yes     |   Yes   |
-| macOS (JVM)            |     Yes     |    Yes    |   Yes    |    Yes     |    —    |
-| Linux (JVM & Native)   | Metric / US |    Yes    |    —     |    Yes     |    —    |
-| Windows (JVM & Native) | Metric / US |    Yes    |   Yes    |    Yes     |    —    |
-| Web (`js` / `wasmJs`)  |      —      |  `Intl`   |  `Intl`  |   `Intl`   | Browser |
+| Platform               | Measurement | First day | Calendar | Separators | Hour cycle | Observe |
+| ---------------------- | :---------: | :-------: | :------: | :--------: | :--------: | :-----: |
+| Android                |   API 28+   |    Yes    |   Yes    |    Yes     |    Yes     |   Yes   |
+| Apple (Native)         |     Yes     |    Yes    |   Yes    |    Yes     |    Yes     |   Yes   |
+| macOS (JVM)            |     Yes     |    Yes    |   Yes    |    Yes     |    Yes     |    —    |
+| Linux (JVM & Native)   | Metric / US |    Yes    |    —     |    Yes     | H12 / H23  |    —    |
+| Windows (JVM & Native) | Metric / US |    Yes    |   Yes    |    Yes     | H12 / H23  |    —    |
+| Web (`js` / `wasmJs`)  |      —      |  `Intl`   |  `Intl`  |   `Intl`   |   `Intl`   | Browser |
 
 Exact OS calls and version details are documented in each function's KDoc. A few
 cross-platform differences are worth knowing up front:
@@ -118,6 +118,15 @@ does not expose a calendar preference, so Linux returns `null`.
 Supported everywhere. The grouping separator may be an empty string if the
 active locale disables digit grouping (for example, the POSIX `C` locale on
 Linux).
+
+### Hour cycle
+
+Reports the four Unicode hour cycles (`H11`, `H12`, `H23`, `H24`) on Android,
+Apple, and Web. Linux (`LC_TIME` `T_FMT`) and Windows (`LOCALE_SSHORTTIME` /
+`LOCALE_STIMEFORMAT`) only report `H12` or `H23`. On Linux, desktop-specific
+clock toggles such as GNOME's `clock-format` are not read. On Android, the
+system 12/24-hour setting (`Settings.System.TIME_12_24`) overrides the locale
+default when the application `Context` is initialized.
 
 ### Platform notes
 

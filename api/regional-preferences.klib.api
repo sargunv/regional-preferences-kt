@@ -22,6 +22,19 @@ final enum class dev.sargunv.regionalpreferences/DayOfWeek : kotlin/Enum<dev.sar
     final fun values(): kotlin/Array<dev.sargunv.regionalpreferences/DayOfWeek> // dev.sargunv.regionalpreferences/DayOfWeek.values|values#static(){}[0]
 }
 
+final enum class dev.sargunv.regionalpreferences/HourCycle : kotlin/Enum<dev.sargunv.regionalpreferences/HourCycle> { // dev.sargunv.regionalpreferences/HourCycle|null[0]
+    enum entry H11 // dev.sargunv.regionalpreferences/HourCycle.H11|null[0]
+    enum entry H12 // dev.sargunv.regionalpreferences/HourCycle.H12|null[0]
+    enum entry H23 // dev.sargunv.regionalpreferences/HourCycle.H23|null[0]
+    enum entry H24 // dev.sargunv.regionalpreferences/HourCycle.H24|null[0]
+
+    final val entries // dev.sargunv.regionalpreferences/HourCycle.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.sargunv.regionalpreferences/HourCycle> // dev.sargunv.regionalpreferences/HourCycle.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.sargunv.regionalpreferences/HourCycle // dev.sargunv.regionalpreferences/HourCycle.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.sargunv.regionalpreferences/HourCycle> // dev.sargunv.regionalpreferences/HourCycle.values|values#static(){}[0]
+}
+
 final enum class dev.sargunv.regionalpreferences/MeasurementSystem : kotlin/Enum<dev.sargunv.regionalpreferences/MeasurementSystem> { // dev.sargunv.regionalpreferences/MeasurementSystem|null[0]
     enum entry Metric // dev.sargunv.regionalpreferences/MeasurementSystem.Metric|null[0]
     enum entry Uk // dev.sargunv.regionalpreferences/MeasurementSystem.Uk|null[0]
@@ -51,12 +64,14 @@ final class dev.sargunv.regionalpreferences/NumberSeparators { // dev.sargunv.re
 }
 
 final class dev.sargunv.regionalpreferences/RegionalPreferences { // dev.sargunv.regionalpreferences/RegionalPreferences|null[0]
-    constructor <init>(dev.sargunv.regionalpreferences/MeasurementSystem? = ..., dev.sargunv.regionalpreferences/DayOfWeek? = ..., dev.sargunv.regionalpreferences/CalendarType? = ..., dev.sargunv.regionalpreferences/NumberSeparators? = ...) // dev.sargunv.regionalpreferences/RegionalPreferences.<init>|<init>(dev.sargunv.regionalpreferences.MeasurementSystem?;dev.sargunv.regionalpreferences.DayOfWeek?;dev.sargunv.regionalpreferences.CalendarType?;dev.sargunv.regionalpreferences.NumberSeparators?){}[0]
+    constructor <init>(dev.sargunv.regionalpreferences/MeasurementSystem? = ..., dev.sargunv.regionalpreferences/DayOfWeek? = ..., dev.sargunv.regionalpreferences/CalendarType? = ..., dev.sargunv.regionalpreferences/NumberSeparators? = ..., dev.sargunv.regionalpreferences/HourCycle? = ...) // dev.sargunv.regionalpreferences/RegionalPreferences.<init>|<init>(dev.sargunv.regionalpreferences.MeasurementSystem?;dev.sargunv.regionalpreferences.DayOfWeek?;dev.sargunv.regionalpreferences.CalendarType?;dev.sargunv.regionalpreferences.NumberSeparators?;dev.sargunv.regionalpreferences.HourCycle?){}[0]
 
     final val calendarType // dev.sargunv.regionalpreferences/RegionalPreferences.calendarType|{}calendarType[0]
         final fun <get-calendarType>(): dev.sargunv.regionalpreferences/CalendarType? // dev.sargunv.regionalpreferences/RegionalPreferences.calendarType.<get-calendarType>|<get-calendarType>(){}[0]
     final val firstDayOfWeek // dev.sargunv.regionalpreferences/RegionalPreferences.firstDayOfWeek|{}firstDayOfWeek[0]
         final fun <get-firstDayOfWeek>(): dev.sargunv.regionalpreferences/DayOfWeek? // dev.sargunv.regionalpreferences/RegionalPreferences.firstDayOfWeek.<get-firstDayOfWeek>|<get-firstDayOfWeek>(){}[0]
+    final val hourCycle // dev.sargunv.regionalpreferences/RegionalPreferences.hourCycle|{}hourCycle[0]
+        final fun <get-hourCycle>(): dev.sargunv.regionalpreferences/HourCycle? // dev.sargunv.regionalpreferences/RegionalPreferences.hourCycle.<get-hourCycle>|<get-hourCycle>(){}[0]
     final val measurementSystem // dev.sargunv.regionalpreferences/RegionalPreferences.measurementSystem|{}measurementSystem[0]
         final fun <get-measurementSystem>(): dev.sargunv.regionalpreferences/MeasurementSystem? // dev.sargunv.regionalpreferences/RegionalPreferences.measurementSystem.<get-measurementSystem>|<get-measurementSystem>(){}[0]
     final val numberSeparators // dev.sargunv.regionalpreferences/RegionalPreferences.numberSeparators|{}numberSeparators[0]
@@ -66,7 +81,8 @@ final class dev.sargunv.regionalpreferences/RegionalPreferences { // dev.sargunv
     final fun component2(): dev.sargunv.regionalpreferences/DayOfWeek? // dev.sargunv.regionalpreferences/RegionalPreferences.component2|component2(){}[0]
     final fun component3(): dev.sargunv.regionalpreferences/CalendarType? // dev.sargunv.regionalpreferences/RegionalPreferences.component3|component3(){}[0]
     final fun component4(): dev.sargunv.regionalpreferences/NumberSeparators? // dev.sargunv.regionalpreferences/RegionalPreferences.component4|component4(){}[0]
-    final fun copy(dev.sargunv.regionalpreferences/MeasurementSystem? = ..., dev.sargunv.regionalpreferences/DayOfWeek? = ..., dev.sargunv.regionalpreferences/CalendarType? = ..., dev.sargunv.regionalpreferences/NumberSeparators? = ...): dev.sargunv.regionalpreferences/RegionalPreferences // dev.sargunv.regionalpreferences/RegionalPreferences.copy|copy(dev.sargunv.regionalpreferences.MeasurementSystem?;dev.sargunv.regionalpreferences.DayOfWeek?;dev.sargunv.regionalpreferences.CalendarType?;dev.sargunv.regionalpreferences.NumberSeparators?){}[0]
+    final fun component5(): dev.sargunv.regionalpreferences/HourCycle? // dev.sargunv.regionalpreferences/RegionalPreferences.component5|component5(){}[0]
+    final fun copy(dev.sargunv.regionalpreferences/MeasurementSystem? = ..., dev.sargunv.regionalpreferences/DayOfWeek? = ..., dev.sargunv.regionalpreferences/CalendarType? = ..., dev.sargunv.regionalpreferences/NumberSeparators? = ..., dev.sargunv.regionalpreferences/HourCycle? = ...): dev.sargunv.regionalpreferences/RegionalPreferences // dev.sargunv.regionalpreferences/RegionalPreferences.copy|copy(dev.sargunv.regionalpreferences.MeasurementSystem?;dev.sargunv.regionalpreferences.DayOfWeek?;dev.sargunv.regionalpreferences.CalendarType?;dev.sargunv.regionalpreferences.NumberSeparators?;dev.sargunv.regionalpreferences.HourCycle?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // dev.sargunv.regionalpreferences/RegionalPreferences.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // dev.sargunv.regionalpreferences/RegionalPreferences.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // dev.sargunv.regionalpreferences/RegionalPreferences.toString|toString(){}[0]
@@ -131,6 +147,7 @@ final object dev.sargunv.regionalpreferences/RegionDefaults { // dev.sargunv.reg
 final object dev.sargunv.regionalpreferences/SystemRegionalPreferences { // dev.sargunv.regionalpreferences/SystemRegionalPreferences|null[0]
     final fun calendarType(): dev.sargunv.regionalpreferences/CalendarType? // dev.sargunv.regionalpreferences/SystemRegionalPreferences.calendarType|calendarType(){}[0]
     final fun firstDayOfWeek(): dev.sargunv.regionalpreferences/DayOfWeek? // dev.sargunv.regionalpreferences/SystemRegionalPreferences.firstDayOfWeek|firstDayOfWeek(){}[0]
+    final fun hourCycle(): dev.sargunv.regionalpreferences/HourCycle? // dev.sargunv.regionalpreferences/SystemRegionalPreferences.hourCycle|hourCycle(){}[0]
     final fun measurementSystem(): dev.sargunv.regionalpreferences/MeasurementSystem? // dev.sargunv.regionalpreferences/SystemRegionalPreferences.measurementSystem|measurementSystem(){}[0]
     final fun numberSeparators(): dev.sargunv.regionalpreferences/NumberSeparators? // dev.sargunv.regionalpreferences/SystemRegionalPreferences.numberSeparators|numberSeparators(){}[0]
     final fun observe(kotlin/Function1<dev.sargunv.regionalpreferences/RegionalPreferences, kotlin/Unit>): kotlin/AutoCloseable // dev.sargunv.regionalpreferences/SystemRegionalPreferences.observe|observe(kotlin.Function1<dev.sargunv.regionalpreferences.RegionalPreferences,kotlin.Unit>){}[0]
