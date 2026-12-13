@@ -3,8 +3,10 @@ package dev.sargunv.regionalpreferences
 import kotlin.jvm.JvmInline
 
 /**
- * A calendar system identified by its Unicode BCP 47 calendar identifier (`-u-ca-`), normalized to
- * lowercase (for example `"gregory"`, `"hebrew"`, `"japanese"`).
+ * A calendar system, identified by its Unicode BCP 47 calendar ID (the `-u-ca-` value), such as
+ * `"gregory"` or `"hebrew"`.
+ *
+ * Readers return lowercase IDs, including IDs that have no constant here.
  */
 @JvmInline
 public value class CalendarType(public val id: String) {

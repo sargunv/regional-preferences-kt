@@ -1,13 +1,13 @@
 package dev.sargunv.regionalpreferences
 
-/** The measurement system preferred by the user's regional settings. */
+/** A system of measurement units. */
 public enum class MeasurementSystem {
-  /** Metric / SI units (meters, kilometers, kilograms). */
+  /** Metric units, such as meters and kilograms. */
   Metric,
 
-  /** United States customary units (feet, miles, pounds). */
+  /** US customary units, such as feet, miles, and pounds. */
   Us,
 
-  /** United Kingdom imperial/mixed units (yards, miles, stones/pounds). */
+  /** UK usage: mostly metric, but miles for road distances and some other imperial units. */
   Uk,
 }

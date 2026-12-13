@@ -34,16 +34,17 @@ internal actual fun platformObserve(onChange: (RegionalPreferences) -> Unit): Au
   applicationContext?.observeRegionalPreferences(onChange) ?: AutoCloseable {}
 
 /**
- * Provides an Android [Context] for [SystemRegionalPreferences.observe].
+ * Stores the application context that [SystemRegionalPreferences.observe] registers its receiver
+ * on.
  *
- * Called automatically at app startup by [RegionalPreferencesInitializer]. Only needed if your app
- * disables AndroidX App Startup.
+ * [RegionalPreferencesInitializer] calls this at startup. Call it from `Application.onCreate` only
+ * if your app disables AndroidX App Startup.
  */
 public fun SystemRegionalPreferences.initialize(context: Context) {
   applicationContext = context.applicationContext ?: context
 }
 
-/** Reads all supported regional preferences for a specific Android [locale]. */
+/** Like [SystemRegionalPreferences.read], but for [locale] instead of `Locale.getDefault()`. */
 public fun SystemRegionalPreferences.read(locale: Locale): RegionalPreferences =
   RegionalPreferences(
     measurementSystem = readMeasurementSystemForLocale(locale),
@@ -53,13 +54,11 @@ public fun SystemRegionalPreferences.read(locale: Locale): RegionalPreferences =
   )
 
 /**
- * Registers a [BroadcastReceiver] on this [Context] for [Intent.ACTION_LOCALE_CHANGED] and invokes
- * [onChange] with freshly read [RegionalPreferences] when the system locale changes.
+ * Like [SystemRegionalPreferences.observe], but registers its [Intent.ACTION_LOCALE_CHANGED]
+ * receiver on this context, so it needs no [SystemRegionalPreferences.initialize] call.
  *
- * [onChange] runs on the main thread and receives preferences read for the first locale in this
- * context's configuration.
- *
- * Close the returned [AutoCloseable] to unregister the receiver. Closing more than once is a no-op.
+ * [onChange] runs on the main thread, with preferences read for the first locale in the context's
+ * configuration.
  */
 public fun Context.observeRegionalPreferences(
   onChange: (RegionalPreferences) -> Unit,

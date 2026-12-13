@@ -4,11 +4,8 @@ import android.content.Context
 import androidx.startup.Initializer
 
 /**
- * AndroidX App Startup initializer that captures the application [Context] so
- * [SystemRegionalPreferences.observe] can listen for system locale changes without manual setup.
- *
- * If your app disables App Startup, call [SystemRegionalPreferences.initialize] from
- * `Application.onCreate` instead.
+ * AndroidX App Startup initializer that calls [SystemRegionalPreferences.initialize] with the
+ * application [Context]. The library's manifest registers it, so apps don't need to.
  */
 public class RegionalPreferencesInitializer : Initializer<Unit> {
   override fun create(context: Context) {

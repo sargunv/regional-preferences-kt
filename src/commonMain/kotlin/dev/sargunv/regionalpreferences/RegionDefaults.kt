@@ -1,16 +1,13 @@
 package dev.sargunv.regionalpreferences
 
 /**
- * Pure region-code fallbacks for regional preferences when the platform reports `null`.
+ * Default preferences by region, for when a [SystemRegionalPreferences] reader returns `null`.
  *
- * Region codes are ISO 3166-1 alpha-2 territory codes (case-insensitive, for example `"US"` or
- * `"GB"`). Unrecognized or `null` region codes fall back to the global default.
+ * Each function takes an ISO 3166-1 alpha-2 region code in any case, such as `"US"` or `"gb"`, and
+ * returns the most common worldwide value for an unknown or `null` code.
  */
 public object RegionDefaults {
-  /**
-   * Returns the default [MeasurementSystem] for [regionCode], defaulting to
-   * [MeasurementSystem.Metric].
-   */
+  /** Returns the [MeasurementSystem] used in [regionCode], or [MeasurementSystem.Metric]. */
   public fun measurementSystem(regionCode: String?): MeasurementSystem =
     when (regionCode?.uppercase()) {
       in regionsUsingUsMeasurement -> MeasurementSystem.Us
@@ -18,7 +15,7 @@ public object RegionDefaults {
       else -> MeasurementSystem.Metric
     }
 
-  /** Returns the default first [DayOfWeek] for [regionCode], defaulting to [DayOfWeek.Monday]. */
+  /** Returns the first day of the week in [regionCode] according to CLDR, or [DayOfWeek.Monday]. */
   public fun firstDayOfWeek(regionCode: String?): DayOfWeek =
     when (regionCode?.uppercase()) {
       in regionsStartingWeekOnFriday -> DayOfWeek.Friday
@@ -27,9 +24,7 @@ public object RegionDefaults {
       else -> DayOfWeek.Monday
     }
 
-  /**
-   * Returns the default [CalendarType] for [regionCode], defaulting to [CalendarType.Gregorian].
-   */
+  /** Returns the [CalendarType] used in [regionCode], or [CalendarType.Gregorian]. */
   public fun calendarType(regionCode: String?): CalendarType =
     when (regionCode?.uppercase()) {
       "TH" -> CalendarType.Buddhist
